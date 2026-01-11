@@ -1,0 +1,329 @@
+<section class="section-spacing-xl mt-20 sm:mt-24 md:mt-32 lg:mt-40 ring-1 ring-black/10 bg-[#EEEDE8] rounded-3xl mx-4 sm:mx-8">
+  <div class="px-6 pt-8 pb-2 sm:p-12">
+    <div class="flex gap-2 text-sm text-black/70 mb-6 items-center">
+      <span class="font-normal font-geist">{{ section.settings.section_label | default: "Editor's Picks" }}</span>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div>
+        <h2 class="text-[44px] sm:text-6xl lg:text-7xl xl:text-8xl leading-[0.9] font-medium text-black tracking-tighter font-geist">{{ section.settings.title | default: "New Season Selects" }}</h2>
+        <p class="mt-4 text-base text-black/70 font-normal font-geist">{{ section.settings.description | default: "A selection of our most-loved pieces and new arrivals, chosen by our stylists for their timeless appeal and versatility." }}</p>
+        
+        <div class="mt-8 space-y-4 md:space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="h-2 w-2 rounded-full bg-emerald-400"></div>
+            <span class="text-sm text-black/80 font-geist">Timeless Silhouettes</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="h-2 w-2 rounded-full bg-blue-400"></div>
+            <span class="text-sm text-black/80 font-geist">Sustainable & Natural Materials </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="h-2 w-2 rounded-full bg-purple-400"></div>
+            <span class="text-sm text-black/80 font-geist">Designed for Effortless Styling</span>
+          </div>
+        </div>
+
+        <div class="mt-10 md:mt-12 flex flex-wrap items-center gap-4">
+          <a href="/new" class="inline-flex items-center gap-2 rounded-full bg-black text-white px-6 py-3 text-sm font-semibold hover:bg-white hover:text-black hover:scale-105 transition-all duration-300 font-geist">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+            {{ section.settings.cta_text | default: 'Shop New Arrivals' }}
+          </a>
+          <a href="/collections/all" class="inline-flex items-center gap-2 text-sm font-medium text-black/80 hover:text-white hover:bg-black hover:scale-105 transition-all duration-300 border-2 border-black/20 rounded-full px-4 py-2 font-geist">
+            {{ section.settings.lookbook_text | default: 'View lookbook' }}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 md:gap-8">
+        <div class="space-y-6 md:space-y-8">
+          <div class="glow-card relative group aspect-[3/4] rounded-2xl border border-black/15 p-3">
+            <div class="relative h-full overflow-hidden rounded-xl bg-black/10">
+              <img src="{{ 'img3.png' | asset_url }}" alt="Essential blazer" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <h3 class="text-white font-semibold text-sm font-geist">Tailored Blazer</h3>
+                <p class="text-xs text-white/70 font-geist">From $229</p>
+              </div>
+            </div>
+          </div>
+          <div class="glow-card relative group aspect-square rounded-2xl border border-black/15 p-3">
+            <div class="relative h-full overflow-hidden rounded-xl bg-black/10">
+              <img src="{{ 'img2.png' | asset_url }}" alt="Classic denim" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <h3 class="text-white font-semibold text-sm font-geist">Perfect Denim</h3>
+                <p class="text-white/70 text-xs font-geist">From $125</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-6 md:space-y-8">
+          <div class="glow-card relative group aspect-square rounded-2xl border border-black/15 p-3">
+            <div class="relative h-full overflow-hidden rounded-xl bg-black/10">
+              <img src="{{ 'img4.png' | asset_url }}" alt="Silk blouse" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <h3 class="text-white font-semibold text-sm font-geist">Essential Silk Cami</h3>
+                <p class="text-xs text-white/70 font-geist">From $449</p>
+              </div>
+            </div>
+          </div>
+          <div class="glow-card relative group aspect-[3/4] rounded-2xl border border-black/15 p-3">
+            <div class="relative h-full overflow-hidden rounded-xl bg-black/10">
+              <img src="{{ 'img1.png' | asset_url }}" alt="Statement dress" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4">
+                <h3 class="text-white font-semibold text-sm font-geist">Midi Dress</h3>
+                <p class="text-white/70 text-xs font-geist">From $225</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-6 sm:px-12 pt-10 md:pt-12 pb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="flex -space-x-2">
+          {% for i in (1..3) %}
+            <div class="h-8 w-8 rounded-full ring-2 ring-black/20 bg-black/20 flex items-center justify-center">
+              <span class="text-xs text-white/80 font-semibold font-geist">{{ i }}</span>
+            </div>
+          {% endfor %}
+          <div class="h-8 w-8 ring-2 ring-black/20 flex bg-black/20 rounded-full items-center justify-center">
+            <span class="text-xs text-white/80 font-semibold font-geist">+2K</span>
+          </div>
+        </div>
+        <p class="text-sm text-black/70 font-geist">Styled by our community</p>
+      </div>
+      <div class="flex items-center gap-1">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-amber-400 fill-current"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+        <span class="text-sm text-black/80 font-semibold font-geist">4.9</span>
+        <span class="text-sm text-black/60 font-geist">(2,847 reviews)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editor's Picks",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_label",
+      "label": "Section Label",
+      "default": "Editor's Picks"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "New Season Selects"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "A selection of our most-loved pieces and new arrivals, chosen by our stylists for their timeless appeal and versatility."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Button Text",
+      "default": "Shop New Arrivals"
+    },
+    {
+      "type": "text",
+      "id": "lookbook_text",
+      "label": "Lookbook Link Text",
+      "default": "View lookbook"
+    },
+    {
+      "type": "url",
+      "id": "lookbook_link",
+      "label": "Lookbook Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Feature Text",
+          "default": "Made with mindful materials"
+        },
+        {
+          "type": "select",
+          "id": "color",
+          "label": "Dot Color",
+          "options": [
+            { "value": "emerald-400", "label": "Emerald" },
+            { "value": "blue-400", "label": "Blue" },
+            { "value": "purple-400", "label": "Purple" },
+            { "value": "amber-400", "label": "Amber" }
+          ],
+          "default": "emerald-400"
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product Title",
+          "default": "Essential Item"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "From $199"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editor's Picks",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "text": "Timeless Silhouettes",
+            "color": "emerald-400"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "text": "Sustainable & Natural Materials ",
+            "color": "blue-400"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "text": "Designed for Effortless Styling",
+            "color": "purple-400"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "title": "Tailored Blazer",
+            "price": "From $229"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "title": "Perfect Denim",
+            "price": "From $125"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "title": "Essential Silk Cami",
+            "price": "From $449"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "title": "Midi Dress",
+            "price": "From $225"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+.glow-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+.glow-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  transform: scale(0);
+}
+
+.glow-card:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const glowCards = document.querySelectorAll('.glow-card');
+  
+  glowCards.forEach(card => {
+    card.addEventListener('mousemove', function(e) {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      const deltaX = (x - centerX) / centerX;
+      const deltaY = (y - centerY) / centerY;
+      
+      card.style.transform = `perspective(1000px) rotateX(${deltaY * 5}deg) rotateY(${deltaX * 5}deg)`;
+    });
+    
+    card.addEventListener('mouseleave', function() {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+    });
+  });
+});
+</script>

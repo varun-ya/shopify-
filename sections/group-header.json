@@ -1,0 +1,13 @@
+{
+  "name": "Header Group",
+  "type": "header",
+  "sections": {
+    "navbar": {
+      "type": "navbar"
+    },
+    "header": {
+      "type": "header"
+    }
+  },
+  "order": ["navbar", "header"]
+}

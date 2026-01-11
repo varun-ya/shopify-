@@ -1,0 +1,38 @@
+{% comment %}
+  Generic page template that handles all pages
+{% endcomment %}
+
+{% section 'navbar' %}
+
+<section class="sm:p-8 ring-1 ring-black/10 bg-[#EEEDE8] rounded-3xl mr-8 ml-8 pt-20 sm:pt-24 md:pt-28 pr-6 pb-6 pl-6 min-h-screen">
+  <div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="flex items-center gap-2 text-sm text-black/70 mb-2">
+      <a href="/" class="hover:text-black transition-colors font-geist">Home</a>
+      <span>/</span>
+      <span class="font-normal font-geist">{{ page.title }}</span>
+    </div>
+    
+    <div class="mb-8">
+      <h1 class="text-[44px] sm:text-6xl lg:text-7xl xl:text-8xl leading-[0.9] font-medium text-black tracking-tighter font-geist">{{ page.title }}</h1>
+    </div>
+
+    <!-- Page Content -->
+    <div class="prose prose-lg max-w-none">
+      <div class="bg-white/50 rounded-2xl p-6 ring-1 ring-black/10">
+        {{ page.content }}
+      </div>
+    </div>
+
+    <!-- Back to Home -->
+    <div class="mt-12 text-center">
+      <a href="/" class="inline-flex items-center gap-2 rounded-full bg-black text-white px-6 py-3 text-sm font-semibold hover:bg-white hover:text-black hover:scale-105 transition-all duration-300 font-geist">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 19-7-7 7-7"></path>
+          <path d="m19 12H5"></path>
+        </svg>
+        Back to Home
+      </a>
+    </div>
+  </div>
+</section>

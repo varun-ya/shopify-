@@ -1,0 +1,129 @@
+{% section 'navbar' %}
+
+<div class="min-h-screen bg-[#F9F8F4] py-8 lg:py-16 pt-20 sm:pt-24 md:pt-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Blog Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-black mb-4 tracking-tight font-geist">
+        {{ blog.title }}
+      </h1>
+      {% if blog.description != blank %}
+        <div class="max-w-2xl mx-auto text-lg text-black/70 font-geist">
+          {{ blog.description }}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if blog.articles.size > 0 %}
+      <!-- Articles Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+        {% for article in blog.articles %}
+          <article class="group">
+            <a href="{{ article.url }}" class="block">
+              <!-- Article Image -->
+              <div class="aspect-video bg-white rounded-3xl overflow-hidden ring-1 ring-black/10 group-hover:ring-black/20 transition-all duration-300 mb-6">
+                {% if article.image %}
+                  <img
+                    src="{{ article.image | image_url: width: 600 }}"
+                    alt="{{ article.image.alt | escape }}"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  >
+                {% else %}
+                  <div class="w-full h-full bg-[#EEEDE8] flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-12 w-12 text-black/30">
+                      <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                      <polyline points="14,2 14,8 20,8"></polyline>
+                    </svg>
+                  </div>
+                {% endif %}
+              </div>
+
+              <!-- Article Content -->
+              <div class="space-y-4">
+                <!-- Meta Info -->
+                <div class="flex items-center space-x-4 text-sm text-black/60 font-geist">
+                  <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+                    {{ article.published_at | date: '%B %d, %Y' }}
+                  </time>
+                  {% if article.author != blank %}
+                    <span>•</span>
+                    <span>{{ article.author }}</span>
+                  {% endif %}
+                  {% if article.tags.size > 0 %}
+                    <span>•</span>
+                    <span>{{ article.tags.first }}</span>
+                  {% endif %}
+                </div>
+
+                <!-- Title -->
+                <h2 class="text-xl lg:text-2xl font-semibold text-black group-hover:text-black/70 transition-colors tracking-tight font-geist">
+                  {{ article.title }}
+                </h2>
+
+                <!-- Excerpt -->
+                {% if article.excerpt != blank %}
+                  <p class="text-black/70 line-clamp-3 font-geist">
+                    {{ article.excerpt | strip_html }}
+                  </p>
+                {% else %}
+                  <p class="text-black/70 line-clamp-3 font-geist">
+                    {{ article.content | strip_html | truncate: 150 }}
+                  </p>
+                {% endif %}
+
+                <!-- Read More -->
+                <div class="flex items-center text-black font-medium group-hover:text-black/70 transition-colors font-geist">
+                  <span>Read more</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </div>
+              </div>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+
+      <!-- Pagination -->
+      {% if paginate.pages > 1 %}
+        <div class="mt-16">
+          {% render 'pagination', paginate: paginate %}
+        </div>
+      {% endif %}
+    {% else %}
+      <!-- Empty State -->
+      <div class="text-center py-16">
+        <div class="max-w-md mx-auto">
+          <div class="w-24 h-24 bg-[#EEEDE8] rounded-full flex items-center justify-center mx-auto mb-6 ring-1 ring-black/10">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-12 w-12 text-black/30">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+              <polyline points="14,2 14,8 20,8"></polyline>
+            </svg>
+          </div>
+          <h2 class="text-2xl font-semibold text-black mb-4 font-geist">
+            No articles yet
+          </h2>
+          <p class="text-black/70 mb-8 font-geist">
+            Check back soon for new articles and updates.
+          </p>
+          <a 
+            href="{{ routes.root_url }}" 
+            class="inline-flex items-center px-6 py-3 bg-black text-white font-medium rounded-full hover:bg-white hover:text-black hover:scale-105 transition-all duration-300 ring-1 ring-black/10 font-geist"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-4 w-4">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9,22 9,12 15,12 15,22"></polyline>
+            </svg>
+            Go home
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% paginate blog.articles by 12 %}
+  <!-- Pagination content is handled above -->
+{% endpaginate %}

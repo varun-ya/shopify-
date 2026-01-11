@@ -1,0 +1,278 @@
+<section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-12 lg:mt-16 mb-8 sm:mb-12 lg:mb-16">
+  <div class="ring-1 ring-black/10 bg-[#EEEDE8] rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8">
+    <div class="flex gap-2 text-sm text-black/70 items-center">
+      <span class="font-normal font-geist">{{ section.settings.badge_text | default: "Style Gallery" }}</span>
+    </div>
+    <div class="mt-2">
+      <h2 class="text-lg sm:text-xl md:text-2xl lg:text-3xl leading-[0.9] font-medium text-black tracking-tighter font-geist">
+        {{ section.settings.title | default: "How You Wear It" }}
+      </h2>
+      <p class="text-sm sm:text-base lg:text-lg font-normal text-black/70 font-geist mt-1">
+        {{ section.settings.description | default: "Discover how the FASHIONORA community styles their favorite pieces. Tag @FASHIONORA and use #FASHIONORA on Instagram to be featured." }}
+      </p>
+    </div>
+
+    <div class="relative h-[400px] sm:h-[400px] flex mt-8 items-center justify-center hidden sm:flex">
+      <div class="relative w-60 h-full perspective-[1100px]">
+        <div class="carousel-inner w-full h-full absolute transform-style-preserve-3d transition-transform duration-1000 animate-spin-slow hover:animation-pause">
+        {% assign total_blocks = section.blocks.size %}
+        {% if total_blocks > 0 %}
+          {% for block in section.blocks %}
+            {% assign angle = forloop.index0 | times: 360 | divided_by: total_blocks %}
+            <div class="absolute w-[200px] h-[400px] overflow-hidden transform-origin-center border-black/20 border-2 rounded-lg shadow-xl" 
+                 style="transform: rotateY({{ angle }}deg) translateZ(288px);" {{ block.shopify_attributes }}>
+              {% if block.settings.image %}
+                <img src="{{ block.settings.image | image_url: width: 800 }}" 
+                     alt="{{ block.settings.alt_text | default: 'Fashion style' }}" 
+                     class="w-full h-full object-cover">
+              {% else %}
+                <div class="w-full h-full bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center">
+                  <span class="text-black/50 text-sm font-geist">Add Image</span>
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        {% else %}
+          <!-- Default images when no blocks are added -->
+          {% assign default_images = 'elegant-evening-wear,casual-street-style,professional-business-attire,weekend-casual-look,modern-minimalist-style,seasonal-fashion-trends,designer-collections,vintage-inspired-looks,sustainable-fashion' | split: ',' %}
+          {% for image_name in default_images %}
+            {% assign angle = forloop.index0 | times: 40 %}
+            <div class="absolute w-[200px] h-[400px] overflow-hidden transform-origin-center border-black/20 border-2 rounded-lg shadow-xl" 
+                 style="transform: rotateY({{ angle }}deg) translateZ(288px);">
+              {% if forloop.first %}
+                <img src="{{ '1.png' | asset_url }}" alt="Fashion style" class="w-full h-full object-cover">
+              {% elsif image_name == 'casual-street-style' %}
+                <img src="{{ '2.png' | asset_url }}" alt="Casual street style" class="w-full h-full object-cover">
+              {% elsif image_name == 'professional-business-attire' %}
+                <img src="{{ '3.png' | asset_url }}" alt="Professional business attire" class="w-full h-full object-cover">
+              {% elsif image_name == 'weekend-casual-look' %}
+                <img src="{{ '4.png' | asset_url }}" alt="Weekend casual look" class="w-full h-full object-cover">
+              {% elsif image_name == 'modern-minimalist-style' %}
+                <img src="{{ '6.png' | asset_url }}" alt="Modern minimalist style" class="w-full h-full object-cover">
+              {% elsif image_name == 'seasonal-fashion-trends' %}
+                <img src="{{ '7.png' | asset_url }}" alt="Seasonal fashion trends" class="w-full h-full object-cover">
+              {% elsif image_name == 'designer-collections' %}
+                <img src="{{ '8.png' | asset_url }}" alt="Designer collections" class="w-full h-full object-cover">
+              {% elsif image_name == 'vintage-inspired-looks' %}
+                <img src="{{ '5.png' | asset_url }}" alt="Vintage inspired looks" class="w-full h-full object-cover">
+              {% elsif image_name == 'sustainable-fashion' %}
+                <img src="{{ '9.png' | asset_url }}" alt="Sustainable fashion" class="w-full h-full object-cover">
+              {% else %}
+                <div class="w-full h-full bg-gradient-to-br from-purple-500/20 to-blue-500/20 flex items-center justify-center">
+                  <span class="text-black/50 text-sm font-geist text-center px-4">{{ image_name | replace: '-', ' ' | capitalize }}</span>
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12">
+    <div class="text-center">
+      <div class="sm:text-3xl text-2xl font-semibold text-black tracking-tight font-geist">
+        {{ section.settings.stat_1_number | default: "2K+" }}
+      </div>
+      <p class="text-sm text-black/70 font-geist">
+        {{ section.settings.stat_1_label | default: "Curated looks" }}
+      </p>
+    </div>
+    <div class="text-center">
+      <div class="sm:text-3xl text-2xl font-semibold text-black tracking-tight font-geist">
+        {{ section.settings.stat_2_number | default: "50+" }}
+      </div>
+      <p class="text-sm text-black/70 font-geist">
+        {{ section.settings.stat_2_label | default: "Style categories" }}
+      </p>
+    </div>
+    <div class="text-center">
+      <div class="text-2xl sm:text-3xl font-semibold text-black tracking-tight font-geist">
+        {{ section.settings.stat_3_number | default: "95%" }}
+      </div>
+      <p class="text-sm text-black/70 font-geist">
+        {{ section.settings.stat_3_label | default: "Satisfaction rate" }}
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-8 text-center">
+    <a href="{{ section.settings.cta_url | default: '/collections/all' }}" 
+       class="inline-flex items-center gap-2 rounded-full bg-black text-white px-6 py-3 text-sm font-semibold hover:bg-black/90 transition font-geist">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+        <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+      {{ section.settings.cta_text | default: "Shop The Gallery" }}
+    </a>
+    <p class="mt-2 text-xs text-black/60 font-geist">
+      {{ section.settings.cta_subtitle | default: "Hover to pause • Click to explore styles" }}
+    </p>
+  </div>
+</section>
+
+<style>
+@keyframes spin-slow {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.animate-spin-slow:hover {
+  animation-play-state: paused;
+}
+
+.perspective-1100 {
+  perspective: 1100px;
+}
+
+.transform-style-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.transform-origin-center {
+  transform-origin: 50% 50%;
+}
+
+.animation-pause:hover {
+  animation-play-state: paused;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Style Gallery",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge Text",
+      "default": "Style Gallery"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "How You Wear It"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Section Description",
+      "default": "Discover how the FASHIONORA community styles their favorite pieces. Tag @FASHIONORA and use #FASHIONORA on Instagram to be featured."
+    },
+    {
+      "type": "text",
+      "id": "stat_1_number",
+      "label": "Stat 1 Number",
+      "default": "2K+"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 Label",
+      "default": "Curated looks"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_number",
+      "label": "Stat 2 Number",
+      "default": "50+"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 Label",
+      "default": "Style categories"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_number",
+      "label": "Stat 3 Number",
+      "default": "95%"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 Label",
+      "default": "Satisfaction rate"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Button Text",
+      "default": "Shop The Gallery"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA Button URL"
+    },
+    {
+      "type": "text",
+      "id": "cta_subtitle",
+      "label": "CTA Subtitle",
+      "default": "Hover to pause • Click to explore styles"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "gallery_item",
+      "name": "Gallery Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Style Gallery",
+      "blocks": [
+        {
+          "type": "gallery_item"
+        },
+        {
+          "type": "gallery_item"
+        },
+        {
+          "type": "gallery_item"
+        },
+        {
+          "type": "gallery_item"
+        },
+        {
+          "type": "gallery_item"
+        },
+        {
+          "type": "gallery_item"
+        },
+        {
+          "type": "gallery_item"
+        },
+        {
+          "type": "gallery_item"
+        },
+        {
+          "type": "gallery_item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

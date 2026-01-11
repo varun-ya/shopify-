@@ -1,0 +1,395 @@
+<section class="mt-12 sm:mt-16 md:mt-20 lg:mt-24 sm:p-8 ring-1 ring-black/10 bg-[#EEEDE8] rounded-3xl mr-8 ml-8 pt-6 pr-6 pb-6 pl-6">
+  <div class="flex items-center gap-2 text-sm text-black/70">
+    <span class="font-normal font-geist">{{ section.settings.section_label | default: 'Your Wardrobe' }}</span>
+  </div>
+  <div class="mt-2">
+    <h2 class="text-[44px] sm:text-6xl lg:text-7xl xl:text-8xl leading-[0.9] font-medium text-black tracking-tighter font-geist">{{ section.settings.title | default: 'Explore the Collection' }}</h2>
+    <p class="mt-1 text-sm sm:text-base text-black/70 font-normal font-geist">{{ section.settings.description | default: 'Shop With ConfiCurated staples for a modern, intentional wardrobe.dence' }}</p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-6">
+    <!-- Discover -->
+    <article class="card-spotlight card-spotlight-blue sm:p-6 flex flex-col min-h-[420px] ring-1 ring-black/15 group transition-all duration-300 bg-[#EEEDE8] bg-cover rounded-2xl pt-5 pr-5 pb-5 pl-5 grayscale justify-between" style="background-image: url('{{ 'girl.png' | asset_url }}');">
+      <div class="spotlight-overlay"></div>
+      <div class="absolute inset-0 transition-all duration-300 group-hover:blur-sm bg-cover rounded-2xl grayscale" style="z-index: -1; background-image: url('{{ 'girl.png' | asset_url }}');"></div>
+      <div class="space-y-5 relative z-10">
+        <div class="flex gap-3 items-center">
+          <div>
+            <h3 class="text-lg font-semibold text-black tracking-tight font-geist">01. Dresses</h3>
+            <p class="uppercase text-xs text-black/60 tracking-wider font-geist">Your Signature</p>
+          </div>
+        </div>
+        <p class="text-sm text-black/80 font-geist">From fluid silk slips to structured shirt dresses, find your new go-to silhouette.</p>
+        <div class="flex gap-2 items-center">
+          <div class="flex -space-x-1">
+            <div class="h-6 w-6 ring-2 ring-black/20 flex bg-black/20 rounded-full items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[12px] h-[12px]" style="color: rgb(0, 0, 0);"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg>
+            </div>
+          </div>
+          <span class="text-xs text-black/60 font-geist">2-3 minutes</span>
+        </div>
+      </div>
+      <div class="h-1.5 overflow-hidden relative z-10 bg-black/10 rounded-full mt-4">
+        <div class="h-full bg-black/40 rounded-full" style="width: 50%;"></div>
+      </div>
+    </article>
+
+    <!-- Outerwear -->
+    <article class="card-spotlight card-spotlight-purple sm:p-6 flex flex-col min-h-[420px] ring-1 ring-black/15 group transition-all duration-300 bg-[#EEEDE8] bg-cover rounded-2xl pt-5 pr-5 pb-5 pl-5 grayscale justify-between" style="background-image: url('{{ 'girl2.jpeg' | asset_url }}');">
+      <div class="spotlight-overlay"></div>
+      <div class="absolute inset-0 transition-all duration-300 group-hover:blur-sm bg-cover rounded-2xl grayscale" style="z-index: -1; background-image: url('{{ 'girl2.jpeg' | asset_url }}');"></div>
+      <div class="space-y-5 relative z-10">
+        <div class="flex items-center gap-3">
+          <div>
+            <h3 class="text-lg font-semibold text-black font-geist tracking-tight">02. Outerwear</h3>
+            <p class="text-xs text-black/60 font-geist uppercase tracking-wider">Your Edit</p>
+          </div>
+        </div>
+        <p class="text-sm text-black/80 font-geist">The perfect finishing layer. Explore our collection of tailored blazers, classic coats, and essential jackets.</p>
+        <div class="flex items-center gap-2">
+          <div class="flex -space-x-1">
+            <div class="h-6 w-6 rounded-full bg-black/20 ring-2 ring-black/20 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 text-black/70"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>
+            </div>
+          </div>
+          <span class="text-xs text-black/60 font-geist">Precision styling guided by intelligent design</span>
+        </div>
+      </div>
+      <div class="mt-4 h-1.5 bg-black/10 rounded-full overflow-hidden relative z-10">
+        <div class="h-full bg-black/40 rounded-full" style="width: 50%;"></div>
+      </div>
+    </article>
+
+    <!-- Try -->
+    <article class="card-spotlight card-spotlight-green sm:p-6 flex flex-col min-h-[420px] ring-1 ring-black/15 group transition-all duration-300 bg-[#EEEDE8] bg-cover rounded-2xl pt-5 pr-5 pb-5 pl-5 grayscale justify-between" style="background-image: url('{{ 'girl3.png' | asset_url }}');">
+      <div class="spotlight-overlay"></div>
+      <div class="absolute inset-0 transition-all duration-300 group-hover:blur-sm bg-cover rounded-2xl grayscale" style="z-index: -1; background-image: url('{{ 'girl3.png' | asset_url }}');"></div>
+      <div class="space-y-5 relative z-10">
+        <div class="flex items-center gap-3">
+          <div>
+            <h3 class="text-lg font-semibold text-black font-geist tracking-tight">03. Knitwear</h3>
+            <p class="text-xs text-black/60 font-geist uppercase tracking-wider">Your Fit</p>
+          </div>
+        </div>
+        <p class="text-sm text-black/80 font-geist">Luxurious cashmere, merino, and organic cotton. Essential knits for every season.</p>
+        <div class="flex items-center gap-2">
+          <div class="flex -space-x-1">
+            <div class="h-6 w-6 rounded-full bg-black/20 ring-2 ring-black/20 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 text-black/70"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>
+            </div>
+          </div>
+          <span class="text-xs text-black/60 font-geist">Smart try-on and effortless pairing</span>
+        </div>
+      </div>
+      <div class="mt-4 h-1.5 bg-black/10 rounded-full overflow-hidden relative z-10">
+        <div class="h-full bg-black/40 rounded-full" style="width: 75%;"></div>
+      </div>
+    </article>
+
+    <!-- Refine -->
+    <article class="card-spotlight card-spotlight-orange sm:p-6 flex flex-col min-h-[420px] ring-1 ring-black/15 group transition-all duration-300 bg-[#EEEDE8] bg-cover rounded-2xl pt-5 pr-5 pb-5 pl-5 grayscale justify-between" style="background-image: url('{{ 'boy.png' | asset_url }}');">
+      <div class="spotlight-overlay"></div>
+      <div class="absolute inset-0 transition-all duration-300 group-hover:blur-sm bg-cover rounded-2xl grayscale" style="z-index: -1; background-image: url('{{ 'boy.png' | asset_url }}');"></div>
+      <div class="space-y-5 relative z-10">
+        <div class="flex items-center gap-3">
+          <div>
+            <h3 class="text-lg font-semibold text-black font-geist tracking-tight">04. Apparel</h3>
+            <p class="text-xs text-black/60 font-geist uppercase tracking-wider">Your Evolution</p>
+          </div>
+        </div>
+        <p class="text-sm text-black/80 font-geist">Elevate your look with our range of shirts, trousers, and timeless outwear</p>
+        <div class="inline-flex gap-2 bg-black/10 rounded-full pt-1.5 pr-3 pb-1.5 pl-3 items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5 text-black/70"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+          <span class="text-xs text-black/70 font-geist">Clarity that grows with every edit</span>
+        </div>
+      </div>
+      <div class="mt-4 h-1.5 bg-black/10 rounded-full overflow-hidden relative z-10">
+        <div class="h-full bg-black/40 rounded-full" style="width: 100%;"></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="mt-8 text-center">
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <a href="/collections/all" class="inline-flex items-center gap-2 rounded-full bg-black text-white px-6 py-3 text-sm font-semibold hover:bg-white hover:text-black hover:scale-105 transition-all duration-300 font-geist">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>
+        {{ section.settings.cta_text | default: 'Shop All Categories' }}
+      </a>
+      <a href="/pages/returns-policy" class="inline-flex items-center gap-2 rounded-full bg-transparent text-black px-6 py-3 text-sm font-semibold border-2 border-black/20 hover:border-white hover:bg-black hover:text-white hover:scale-105 transition-all duration-300 font-geist">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9,22 9,12 15,12 15,22"></polyline></svg>
+        Our Returns Policy
+      </a>
+    </div>
+    <p class="mt-4 text-xs text-black/60 font-geist">{{ section.settings.cta_description | default: 'Create a personalized wardrobe in under 60 seconds' }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wardrobe Flow",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_label",
+      "label": "Section Label",
+      "default": "Your Wardrobe"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Explore the Collection"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Shop With Confidence. Curated staples for a modern, intentional wardrobe."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Button Text",
+      "default": "Shop All Categories"
+    },
+    {
+      "type": "text",
+      "id": "cta_description",
+      "label": "CTA Description",
+      "default": "Create a personalized wardrobe in under 60 seconds"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Wardrobe Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_number",
+          "label": "Step Number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Knitwear"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Style Profile"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Tell us your vibe, fits, and colors you live in. Fashionora learns your essentials and statement pieces."
+        },
+        {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Background Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "hover_image",
+          "label": "Hover Background Image"
+        },
+        {
+          "type": "range",
+          "id": "progress_percentage",
+          "label": "Progress Percentage",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "default": 50
+        },
+        {
+          "type": "checkbox",
+          "id": "show_features",
+          "label": "Show Feature Icon",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "clock", "label": "Clock" },
+            { "value": "palette", "label": "Palette" },
+            { "value": "star", "label": "Star" }
+          ],
+          "default": "clock"
+        },
+        {
+          "type": "text",
+          "id": "feature_text",
+          "label": "Feature Text",
+          "default": "2-3 minutes"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_status_list",
+          "label": "Show Status List",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "status_items",
+          "label": "Status Items (comma separated)",
+          "default": "Live fit hints,Outfit builder,Seamless checkout"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_smart_learning",
+          "label": "Show Smart Learning Badge",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wardrobe Flow",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "01",
+            "title": "Discover",
+            "subtitle": "Style Profile",
+            "description": "Tell us your vibe, fits, and colors you live in. Fashionora learns your essentials and statement pieces.",
+            "progress_percentage": 50,
+            "show_features": true,
+            "icon": "clock",
+            "feature_text": "2-3 minutes"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "02",
+            "title": "Curate",
+            "subtitle": "AI Edit",
+            "description": "Watch your personalized edit form—silhouettes, palettes, and textures that match your life.",
+            "progress_percentage": 50,
+            "show_features": true,
+            "icon": "palette",
+            "feature_text": "Personalized suggestions"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "03",
+            "title": "Try",
+            "subtitle": "Try‑On & Build",
+            "description": "Live size hints and outfit builder help you style looks—on your terms, in your mirror.",
+            "progress_percentage": 75,
+            "show_status_list": true,
+            "status_items": "Live fit hints,Outfit builder,Seamless checkout"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "04",
+            "title": "Apparel",
+            "subtitle": "Style Learning",
+            "description": "Save, rate, and note what worked. Fashionora fine‑tunes future edits for sharper precision.",
+            "progress_percentage": 100,
+            "show_smart_learning": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+.card-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card-spotlight-blue .spotlight-overlay {
+  background: radial-gradient(600px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(59, 130, 246, 0.4), transparent 40%);
+}
+
+.card-spotlight-purple .spotlight-overlay {
+  background: radial-gradient(600px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(168, 85, 247, 0.4), transparent 40%);
+}
+
+.card-spotlight-green .spotlight-overlay {
+  background: radial-gradient(600px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(34, 197, 94, 0.4), transparent 40%);
+}
+
+.card-spotlight-orange .spotlight-overlay {
+  background: radial-gradient(600px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(251, 146, 60, 0.4), transparent 40%);
+}
+
+.card-spotlight:hover .spotlight-overlay {
+  opacity: 1;
+}
+
+.card-spotlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card-spotlight:hover::before {
+  opacity: 1;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const spotlightCards = document.querySelectorAll('.card-spotlight');
+  
+  spotlightCards.forEach(card => {
+    card.addEventListener('mousemove', function(e) {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      card.style.setProperty('--mouse-x', x + 'px');
+      card.style.setProperty('--mouse-y', y + 'px');
+    });
+    
+    card.addEventListener('mouseleave', function() {
+      card.style.setProperty('--mouse-x', '0px');
+      card.style.setProperty('--mouse-y', '0px');
+    });
+  });
+});
+</script>

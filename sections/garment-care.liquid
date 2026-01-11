@@ -1,0 +1,251 @@
+<section class="relative bg-[#F9F8F4] py-16 md:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="sm:p-8 ring-1 ring-black/10 bg-[#EEEDE8] rounded-3xl pt-6 pr-6 pb-6 pl-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-12 lg:gap-16 pt-10 pb-10">
+      <!-- Left: Title & intro -->
+      <div class="lg:col-span-5 xl:col-span-5">
+        <p class="text-xs uppercase tracking-[0.2em] text-black/40 mb-3 font-geist">{{ section.settings.badge_text | default: 'Maintenance' }}</p>
+        <h2 class="sm:text-4xl md:text-5xl leading-[1.1] text-3xl font-semibold text-black/95 tracking-tight font-roboto-mono">
+          {{ section.settings.title | default: 'Confidence in Every Order.' }}
+        </h2>
+        <p class="md:text-base leading-relaxed text-sm text-black/60 mt-5 font-geist">
+          {{ section.settings.description | default: 'We’ve designed our experience to be as effortless as our clothes. Enjoy complimentary shipping and easy 30-day returns on every order, always.' }}
+        </p>
+        <div class="mt-7">
+          <article class="bg-white/50 rounded-2xl p-6 ring-1 ring-black/10 mb-6">
+            <div class="flex items-center gap-2 text-sm text-black/70 mb-4">
+              <a href="/" class="hover:text-black transition-colors font-geist">Home</a>
+              <span>/</span>
+              <span class="font-normal font-geist">Policy</span>
+            </div>
+            <h3 class="text-2xl font-semibold text-black font-geist mb-4">{{ section.settings.primary_button_text | default: 'Our Returns Policy' }}</h3>
+            <p class="text-black/80 font-geist mb-4">{{ section.settings.description | default: 'We have designed our experience to be as effortless as our clothes. Enjoy complimentary shipping and easy 30-day returns on every order, always.' }}</p>
+            <a href="/pages/return-policy" class="inline-flex items-center gap-2 text-black hover:text-black/70 transition-colors font-geist font-semibold">
+              View Full Policy
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </article>
+          <a href="{{ section.settings.secondary_button_link | default: '/collections/all' }}" class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-black/5 backdrop-blur-sm px-5 py-2.5 text-sm text-black/90 hover:bg-black/15 hover:scale-105 transition-all duration-300 font-geist">
+            {{ section.settings.secondary_button_text | default: 'Shop With Confidence' }}
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-black/70">
+              <path d="M8 2v4"></path>
+              <path d="M16 2v4"></path>
+              <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+              <path d="M3 10h18"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Center: Feature card -->
+      <div class="lg:col-span-4 xl:col-span-4">
+        <div class="relative rounded-2xl overflow-hidden bg-black/5 ring-1 ring-black/10 shadow-2xl">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent pointer-events-none"></div>
+          {% if section.settings.feature_image %}
+            <img src="{{ section.settings.feature_image | image_url: width: 800 }}" alt="{{ section.settings.feature_image.alt | default: 'Close-up of draped fabric' }}" class="h-[440px] w-full object-cover">
+          {% else %}
+            <img src="{{ 'head.jpg' | asset_url }}" alt="Close-up of draped fabric" class="h-[440px] w-full object-cover">
+          {% endif %}
+          <!-- Top-right action -->
+          <button class="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/70 text-black hover:bg-white transition">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+              <path d="M7 7h10v10"></path>
+              <path d="M7 17 17 7"></path>
+            </svg>
+          </button>
+          <!-- Bottom content -->
+          <div class="absolute left-4 right-4 bottom-4">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs text-black">
+                Learn more
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </span>
+            </div>
+            <p class="mt-3 text-lg md:text-xl tracking-tight font-medium text-white/95 font-geist">{{ section.settings.feature_title | default: 'Preserve the Silhouette' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Benefits -->
+      <div class="lg:col-span-3 xl:col-span-3 grid grid-cols-1 gap-6">
+        {% for block in section.blocks %}
+          <div class="relative rounded-xl border border-black/10 bg-black/[0.04] backdrop-blur-sm p-5 hover:bg-black/[0.06] transition">
+            <div class="flex items-start gap-4">
+              <div class="flex bg-[#EEEDE8] w-6 h-6 border-black/10 border ring-black/10 ring-1 rounded-full absolute top-[-10px] left-[-10px] items-center justify-center">
+                {% if block.settings.icon == 'sparkles' %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-black/80">
+                    <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
+                    <path d="M20 2v4"></path>
+                    <path d="M22 4h-4"></path>
+                    <circle cx="4" cy="20" r="2"></circle>
+                  </svg>
+                {% else %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-black/80">
+                    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                {% endif %}
+              </div>
+              <div class="">
+                <h3 class="text-base font-semibold tracking-tight text-black/90 font-geist">{{ block.settings.title }}</h3>
+                <p class="mt-1 text-sm text-black/60 leading-relaxed font-geist">{{ block.settings.description }}</p>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+        <div class="relative rounded-xl border border-black/10 bg-black/[0.04] backdrop-blur-sm p-3 hover:bg-black/[0.06] transition">
+          <div class="flex items-start gap-3">
+            <div class="flex bg-[#EEEDE8] w-5 h-5 border-black/10 border ring-black/10 ring-1 rounded-full absolute top-[-8px] left-[-8px] items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 text-black/80">
+                <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path>
+                <path d="M20 2v4"></path>
+                <path d="M22 4h-4"></path>
+                <circle cx="4" cy="20" r="2"></circle>
+              </svg>
+            </div>
+            <div class="">
+              <h3 class="text-sm font-semibold tracking-tight text-black/90 font-geist">Complimentary Shipping</h3>
+              <p class="mt-1 text-xs text-black/60 leading-relaxed font-geist">Enjoy free standard shipping on all domestic orders. Get your new pieces delivered within 3-5 business days.</p>
+            </div>
+          </div>
+        </div>
+        <div class="relative rounded-xl border border-black/10 bg-black/[0.04] backdrop-blur-sm p-3 hover:bg-black/[0.06] transition">
+          <div class="flex items-start gap-3">
+            <div class="flex bg-[#EEEDE8] w-5 h-5 border-black/10 border ring-black/10 ring-1 rounded-full absolute top-[-8px] left-[-8px] items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3 text-black/80">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <div class="">
+              <h3 class="text-sm font-semibold tracking-tight text-black/90 font-geist">Easy 30-Day Returns</h3>
+              <p class="mt-1 text-xs text-black/60 leading-relaxed font-geist">Not the perfect fit? No problem. We offer a simple, free 30-day return and exchange policy.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Garment Care",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "Maintenance"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Confidence in Every Order."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "We’ve designed our experience to be as effortless as our clothes. Enjoy complimentary shipping and easy 30-day returns on every order, always."
+    },
+    {
+      "type": "text",
+      "id": "primary_button_text",
+      "label": "Primary button text",
+      "default": "Our Returns Policy"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_text",
+      "label": "Secondary button text",
+      "default": "Shop With Confidence"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "feature_image",
+      "label": "Feature image"
+    },
+    {
+      "type": "text",
+      "id": "feature_title",
+      "label": "Feature title",
+      "default": "Preserve the Silhouette"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "sparkles",
+              "label": "Sparkles"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            }
+          ],
+          "default": "sparkles"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Garment Care",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkles",
+            "title": "Complimentary Shipping",
+            "description": "Enjoy free standard shipping on all domestic orders. Get your new pieces delivered within 3-5 business days."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Easy 30-Day Returns",
+            "description": "Not the perfect fit? No problem. We offer a simple, free 30-day return and exchange policy."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

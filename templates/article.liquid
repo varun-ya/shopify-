@@ -1,0 +1,205 @@
+{% section 'navbar' %}
+
+<div class="min-h-screen bg-[#F9F8F4] py-8 lg:py-16 pt-20 sm:pt-24 md:pt-28">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Article Header -->
+    <header class="text-center mb-12">
+      <!-- Breadcrumb -->
+      <nav class="mb-6">
+        <ol class="flex items-center justify-center space-x-2 text-sm text-black/60 font-geist">
+          <li><a href="{{ routes.root_url }}" class="hover:text-black transition">Home</a></li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </li>
+          <li><a href="{{ blog.url }}" class="hover:text-black transition">{{ blog.title }}</a></li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </li>
+          <li class="text-black">{{ article.title | truncate: 30 }}</li>
+        </ol>
+      </nav>
+
+      <!-- Article Meta -->
+      <div class="flex items-center justify-center space-x-4 text-sm text-black/60 mb-6 font-geist">
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+          {{ article.published_at | date: '%B %d, %Y' }}
+        </time>
+        {% if article.author != blank %}
+          <span>•</span>
+          <span>By {{ article.author }}</span>
+        {% endif %}
+        {% if article.tags.size > 0 %}
+          <span>•</span>
+          <span>{{ article.tags.size }} 
+            {% if article.tags.size == 1 %}tag{% else %}tags{% endif %}
+          </span>
+        {% endif %}
+      </div>
+
+      <!-- Article Title -->
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-black mb-8 tracking-tight font-geist">
+        {{ article.title }}
+      </h1>
+
+      <!-- Article Excerpt -->
+      {% if article.excerpt != blank %}
+        <div class="text-lg text-black/70 max-w-2xl mx-auto font-geist">
+          {{ article.excerpt }}
+        </div>
+      {% endif %}
+    </header>
+
+    <!-- Featured Image -->
+    {% if article.image %}
+      <div class="aspect-video bg-white rounded-3xl overflow-hidden ring-1 ring-black/10 mb-12">
+        <img
+          src="{{ article.image | image_url: width: 1200 }}"
+          alt="{{ article.image.alt | escape }}"
+          class="w-full h-full object-cover"
+          loading="eager"
+        >
+      </div>
+    {% endif %}
+
+    <!-- Article Content -->
+    <div class="sm:p-8 ring-1 ring-black/10 bg-[#EEEDE8] rounded-3xl pt-6 pr-6 pb-6 pl-6 mb-12">
+      <div class="prose prose-lg max-w-none font-geist prose-headings:font-geist prose-headings:text-black prose-p:text-black/80 prose-a:text-black prose-strong:text-black prose-blockquote:text-black/70 prose-blockquote:border-black/20">
+        {{ article.content }}
+      </div>
+    </div>
+
+    <!-- Article Tags -->
+    {% if article.tags.size > 0 %}
+      <div class="sm:p-8 ring-1 ring-black/10 bg-[#EEEDE8] rounded-3xl pt-6 pr-6 pb-6 pl-6 mb-12">
+        <h3 class="text-lg font-semibold text-black mb-4 font-geist">Tags</h3>
+        <div class="flex flex-wrap gap-2">
+          {% for tag in article.tags %}
+            <a 
+              href="{{ blog.url }}/tagged/{{ tag | handle }}"
+              class="inline-flex items-center px-3 py-2 bg-white/90 text-black text-sm font-medium rounded-full hover:bg-black hover:text-white transition-all duration-300 ring-1 ring-black/10 font-geist"
+            >
+              {{ tag }}
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Social Share -->
+    <div class="sm:p-8 ring-1 ring-black/10 bg-[#EEEDE8] rounded-3xl pt-6 pr-6 pb-6 pl-6 mb-12">
+      <h3 class="text-lg font-semibold text-black mb-4 font-geist">Share this article</h3>
+      <div class="flex space-x-4">
+        <a
+          href="https://twitter.com/intent/tweet?text={{ article.title | url_encode }}&url={{ shop.url }}{{ article.url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center w-12 h-12 bg-black text-white rounded-full hover:bg-white hover:text-black hover:scale-105 transition-all duration-300 ring-1 ring-black/10"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+            <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+          </svg>
+        </a>
+        <a
+          href="https://www.facebook.com/sharer/sharer.php?u={{ shop.url }}{{ article.url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center w-12 h-12 bg-black text-white rounded-full hover:bg-white hover:text-black hover:scale-105 transition-all duration-300 ring-1 ring-black/10"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+        <a
+          href="https://www.linkedin.com/sharing/share-offsite/?url={{ shop.url }}{{ article.url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center w-12 h-12 bg-black text-white rounded-full hover:bg-white hover:text-black hover:scale-105 transition-all duration-300 ring-1 ring-black/10"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect width="4" height="12" x="2" y="9"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+        <button
+          onclick="copyToClipboard('{{ shop.url }}{{ article.url }}')"
+          class="flex items-center justify-center w-12 h-12 bg-black text-white rounded-full hover:bg-white hover:text-black hover:scale-105 transition-all duration-300 ring-1 ring-black/10"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="sm:p-8 ring-1 ring-black/10 bg-[#EEEDE8] rounded-3xl pt-6 pr-6 pb-6 pl-6">
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+        {% if blog.previous_article %}
+          <a 
+            href="{{ blog.previous_article.url }}" 
+            class="group flex items-center space-x-3 text-black/70 hover:text-black transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 group-hover:-translate-x-1 transition-transform">
+              <path d="m12 19-7-7 7-7"></path>
+              <path d="M19 12H5"></path>
+            </svg>
+            <div>
+              <div class="text-sm font-medium font-geist">Previous</div>
+              <div class="text-base font-geist">{{ blog.previous_article.title | truncate: 40 }}</div>
+            </div>
+          </a>
+        {% endif %}
+
+        <a 
+          href="{{ blog.url }}" 
+          class="inline-flex items-center px-6 py-3 bg-black text-white font-medium rounded-full hover:bg-white hover:text-black hover:scale-105 transition-all duration-300 ring-1 ring-black/10 font-geist"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mr-2 h-4 w-4">
+            <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+            <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+            <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+            <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+          </svg>
+          All articles
+        </a>
+
+        {% if blog.next_article %}
+          <a 
+            href="{{ blog.next_article.url }}" 
+            class="group flex items-center space-x-3 text-black/70 hover:text-black transition-colors text-right"
+          >
+            <div>
+              <div class="text-sm font-medium font-geist">Next</div>
+              <div class="text-base font-geist">{{ blog.next_article.title | truncate: 40 }}</div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 group-hover:translate-x-1 transition-transform">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(function() {
+      // Show a temporary success message
+      const button = event.target.closest('button');
+      const originalIcon = button.innerHTML;
+      button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><path d="m9 12 2 2 4-4"></path><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 1 0-8.953 8.953c.549-.055.998-.398.998-.95 0-.551-.448-1.006-.999-.95a8 8 0 1 1 7.954-7.954c-.056.551.399.999.95.999Z"></path></svg>';
+      
+      setTimeout(() => {
+        button.innerHTML = originalIcon;
+      }, 2000);
+    });
+  }
+</script>

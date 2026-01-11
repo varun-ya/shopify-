@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=yes, maximum-scale=5">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>{{ page_title }}{% if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags.first }}{% endif %}{% if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif %}{% unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless %}</title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  <!-- Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;600;700&display=swap">
+
+  <!-- Base CSS -->
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  {{ 'wishlist.css' | asset_url | stylesheet_tag }}
+  {{ 'product-card-hover-effects.css' | asset_url | stylesheet_tag }}
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/"></script>
+
+  <script>
+    document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+    if (Shopify.designMode) {
+      document.documentElement.classList.add('shopify-design-mode');
+    }
+  </script>
+
+  <style>
+    html, body {
+      overflow-x: hidden;
+    }
+    body.menu-open {
+      overflow: hidden;
+    }
+    .transform-style-preserve-3d { transform-style: preserve-3d !important; }
+    @keyframes spin-slow {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(-360deg); }
+    }
+    .animate-spin-slow { animation: spin-slow 20s linear infinite; }
+    .animate-spin-slow:hover { animation-play-state: paused; }
+    .perspective-1100 { perspective: 1100px; }
+    .transform-origin-center { transform-origin: 50% 50%; }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'geist': ['Geist', 'sans-serif'],
+            'bricolage': ['Bricolage Grotesque', 'sans-serif'],
+            'inter': ['Inter', 'sans-serif'],
+            'roboto-mono': ['Roboto Mono', 'monospace']
+          },
+          screens: {
+            'xs': '475px',
+            'sm': '640px',
+            'md': '768px',
+            'lg': '1024px',
+            'xl': '1280px',
+            '2xl': '1536px',
+            '3xl': '1920px'
+          },
+          spacing: {
+            'safe-top': 'env(safe-area-inset-top)',
+            'safe-bottom': 'env(safe-area-inset-bottom)',
+            'safe-left': 'env(safe-area-inset-left)',
+            'safe-right': 'env(safe-area-inset-right)'
+          }
+        }
+      }
+    };
+  </script>
+
+  {{ content_for_header }}
+</head>
+<body class="min-h-screen antialiased text-black bg-[#F9F8F4] overflow-x-hidden m-0 p-0" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); margin: 0; padding: 0;">
+  <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+    {{ 'accessibility.skip_to_text' | t }}
+  </a>
+  {% sections 'header-group' %}
+  <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  <ul hidden>
+    <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>
+    <li id="a11y-new-window-message">{{ 'accessibility.link_messages.new_window' | t }}</li>
+  </ul>
+
+  <script>
+    window.shopUrl = '{{ request.origin }}';
+    window.routes = {
+      cart_add_url: '{{ routes.cart_add_url }}',
+      cart_change_url: '{{ routes.cart_change_url }}',
+      cart_update_url: '{{ routes.cart_update_url }}',
+      cart_url: '{{ routes.cart_url }}',
+      predictive_search_url: '{{ routes.predictive_search_url }}'
+    };
+
+    window.cartStrings = {
+      error: `{{ 'sections.cart.cart_error' | t }}`,
+      quantityError: `{{ 'sections.cart.cart_quantity_error_html' | t: quantity: '[quantity]' }}`
+    }
+
+    window.variantStrings = {
+      addToCart: `{{ 'products.product.add_to_cart' | t }}`,
+      soldOut: `{{ 'products.product.sold_out' | t }}`,
+      unavailable: `{{ 'products.product.unavailable' | t }}`,
+    }
+
+    window.accessibilityStrings = {
+      imageAvailable: `{{ 'products.product.media.image_available' | t: index: '[index]' }}`,
+      shareSuccess: `{{ 'general.share.success_message' | t }}`,
+      pauseSlideshow: `{{ 'sections.slideshow.pause_slideshow' | t }}`,
+      playSlideshow: `{{ 'sections.slideshow.play_slideshow' | t }}`,
+    }
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  {{ 'wishlist.js' | asset_url | script_tag }}
+  {{ 'cart.js' | asset_url | script_tag }}
+  
+  <script>
+    window.lucide && lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuBtn = document.getElementById('menuBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      if (menuBtn && mobileNav) {
+        let open = false;
+        menuBtn.addEventListener('click', () => {
+          open = !open;
+          mobileNav.classList.toggle('hidden', !open);
+          document.body.classList.toggle('menu-open', open);
+          menuBtn.innerHTML = open
+            ? '<i data-lucide="x" class="h-5 w-5 text-black"></i>'
+            : '<i data-lucide="menu" class="h-5 w-5 text-black"></i>';
+          lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
+        });
+      }
+    });
+    
+    // Dropdown functionality
+    document.addEventListener('DOMContentLoaded', () => {
+      const dropdownContainers = document.querySelectorAll('.dropdown-container');
+      
+      dropdownContainers.forEach(container => {
+        const trigger = container.querySelector('.dropdown-trigger');
+        const menu = container.querySelector('.dropdown-menu');
+        const items = container.querySelectorAll('.dropdown-item');
+        
+        const showDropdown = () => {
+          // Hide all other dropdowns first
+          document.querySelectorAll('.dropdown-menu').forEach(otherMenu => {
+            if (otherMenu !== menu) {
+              otherMenu.classList.remove('opacity-100', 'visible');
+              otherMenu.classList.add('opacity-0', 'invisible');
+            }
+          });
+          
+          menu.classList.remove('opacity-0', 'invisible');
+          menu.classList.add('opacity-100', 'visible');
+        };
+        
+        const hideDropdown = () => {
+          menu.classList.remove('opacity-100', 'visible');
+          menu.classList.add('opacity-0', 'invisible');
+        };
+        
+        // Show dropdown on hover
+        trigger.addEventListener('mouseenter', showDropdown);
+        menu.addEventListener('mouseenter', showDropdown);
+        
+        // Hide dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+          if (!container.contains(e.target)) {
+            hideDropdown();
+          }
+        });
+        
+        // Let dropdown items work as normal links
+        // No click event listeners needed
+      });
+    });
+  </script>
+</body>
+</html>

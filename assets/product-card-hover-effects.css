@@ -1,0 +1,189 @@
+/* Global Product Card Hover Effects - Blur + Zoom + Quick Add */
+
+/* Base product card hover container - Subtle blur effect */
+.product-card:hover .product-image-container img,
+.card-product:hover .card__media img,
+.product-item:hover .product-image img,
+.grid-product:hover .product-photo img {
+  transform: scale(1.03);
+  filter: blur(1.5px);
+  transition: all 0.3s ease;
+}
+
+/* Ensure images have smooth transitions by default */
+.product-card .product-image-container img,
+.card-product .card__media img,
+.product-item .product-image img,
+.grid-product .product-photo img {
+  transition: all 0.3s ease;
+  filter: blur(0px);
+}
+
+/* Quick Add button visibility on hover */
+.product-card:hover .quick-shop-button,
+.product-card:hover .quick-add-button,
+.card-product:hover .quick-shop-button,
+.card-product:hover .quick-add-button,
+.product-item:hover .quick-shop-button,
+.product-item:hover .quick-add-button {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Base quick add button styles - Thin and short */
+.quick-shop-button,
+.quick-add-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 16px;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  min-height: 32px;
+  white-space: nowrap;
+}
+
+/* Ensure product info (title, price) is not affected by blur */
+.product-card .product-info,
+.card-product .card__content,
+.product-item .product-details {
+  filter: none !important;
+}
+
+/* Mobile optimization - reduce blur on smaller screens */
+@media (max-width: 768px) {
+  .product-card:hover .product-image-container img,
+  .card-product:hover .card__media img,
+  .product-item:hover .product-image img,
+  .grid-product:hover .product-photo img {
+    filter: blur(1px);
+    transform: scale(1.01);
+  }
+  
+  .quick-shop-button,
+  .quick-add-button {
+    padding: 6px 12px;
+    font-size: 13px;
+    min-height: 28px;
+  }
+}
+
+/* Prevent blur on touch devices to avoid sticky hover states */
+@media (hover: none) {
+  .product-card:hover .product-image-container img,
+  .card-product:hover .card__media img,
+  .product-item:hover .product-image img,
+  .grid-product:hover .product-photo img {
+    filter: blur(0px);
+    transform: scale(1);
+  }
+  
+  .quick-shop-button,
+  .quick-add-button {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+    position: static;
+    transform: none;
+    margin-top: 8px;
+    width: 100%;
+  }
+}
+
+/* Collection page filter and action buttons - Thin style */
+.filter-apply,
+.filter-clear,
+.browse-all-btn {
+  padding: 8px 16px !important;
+  font-size: 14px !important;
+  border-radius: 16px !important;
+  min-height: 32px !important;
+  font-weight: 500 !important;
+  transition: all 0.3s ease !important;
+}
+
+.filter-apply {
+  background: rgba(0, 0, 0, 0.9) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.filter-apply:hover {
+  background: rgba(0, 0, 0, 1) !important;
+  filter: blur(0.5px) !important;
+  transform: scale(1.02) !important;
+}
+
+.filter-clear {
+  background: transparent !important;
+  color: rgba(0, 0, 0, 0.7) !important;
+  border: 1px solid rgba(0, 0, 0, 0.3) !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.filter-clear:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+  filter: blur(0.5px) !important;
+  transform: scale(1.02) !important;
+}
+
+.browse-all-btn {
+  background: rgba(0, 0, 0, 0.9) !important;
+  color: white !important;
+  border: none !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.browse-all-btn:hover {
+  background: rgba(0, 0, 0, 1) !important;
+  filter: blur(0.5px) !important;
+  transform: scale(1.02) !important;
+}
+
+/* Wishlist button thin style */
+.wishlist-button {
+  padding: 6px !important;
+  border-radius: 12px !important;
+  min-height: 28px !important;
+  min-width: 28px !important;
+}
+
+.wishlist-button:hover {
+  filter: blur(0.5px) !important;
+  transform: scale(1.05) !important;
+}
+
+/* Mobile adjustments for thin buttons */
+@media (max-width: 768px) {
+  .filter-apply,
+  .filter-clear,
+  .browse-all-btn {
+    padding: 6px 12px !important;
+    font-size: 13px !important;
+    min-height: 28px !important;
+  }
+  
+  .wishlist-button {
+    padding: 4px !important;
+    min-height: 24px !important;
+    min-width: 24px !important;
+  }
+}

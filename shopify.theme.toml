@@ -1,0 +1,18 @@
+[development]
+port = 9292
+host = "127.0.0.1"
+open = true
+notify = "*"
+ignore = [
+  "config/settings_data.json",
+  "*.tmp",
+  "*.log"
+]
+
+[production]
+ignore = [
+  "config/settings_data.json",
+  "*.tmp",
+  "*.log",
+  "*.md"
+]

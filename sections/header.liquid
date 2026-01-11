@@ -1,0 +1,107 @@
+<header class="relative top-0 m-0 p-0 block pt-16 sm:pt-20">
+  <div class="absolute inset-0">
+      <img src="{{ 'girl2.jpeg' | asset_url }}" alt="Runway fashion show backdrop" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/80"></div>
+  </div>
+
+  <section class="relative z-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 md:pt-8 lg:pt-12 pb-8 sm:pb-10 md:pb-12 lg:pb-16 text-center">
+      <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 ring-1 ring-white/20 backdrop-blur">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-white/80"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+        <span class="text-xs font-medium text-white/80 font-geist">{{ section.settings.hero_badge | default: 'Adaptive style curation' }}</span>
+      </div>
+
+      <h1 class="mt-4 sm:mt-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-roboto-mono font-light tracking-tighter" style="color: #F9F8F4;">
+        {{ section.settings.hero_title | default: 'Effortless Now.
+Designed for Forever.' }}
+      </h1>
+      <p class="mx-auto mt-3 sm:mt-4 max-w-3xl text-sm sm:text-base lg:text-lg font-geist" style="color: #F9F8F4;">
+        {{ section.settings.hero_description | default: 'Discover timeless silhouettes, modern textures, and considered details. Pieces created to move with you, season after season.' }}
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-8 sm:mt-12 md:mt-16 lg:mt-20 items-center justify-center">
+        <a href="{{ section.settings.primary_button_link | default: '/collections/all' }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white text-gray-900 px-5 py-3 text-sm sm:text-base font-semibold hover:bg-white/90 transition font-geist">
+          {{ section.settings.primary_button_text | default: 'Shop New Arrivals' }}
+        </a>
+        <a href="{{ section.settings.secondary_button_link | default: '#' }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm sm:text-base hover:bg-white/15 ring-1 ring-white/15 transition font-medium font-geist bg-white/10 rounded-full px-5 py-3 backdrop-blur" style="color: #F9F8F4;">
+          {{ section.settings.secondary_button_text | default: 'Explore the Lookbook' }}
+        </a>
+      </div>
+
+      <div class="mt-8 flex items-center justify-center gap-2 text-xs font-geist" style="color: #F9F8F4;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span class="uppercase tracking-wider font-geist">Private by design</span>
+      </div>
+    </div>
+  </section>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand name",
+      "default": "Fashionora"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "hero_badge",
+      "label": "Hero badge text",
+      "default": "Adaptive style curation"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero title",
+      "default": "Effortless Now, Designed for Forever."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_description",
+      "label": "Hero description",
+      "default": "Discover timeless silhouettes, modern textures, and considered details. Pieces created to move with you, season after season."
+    },
+    {
+      "type": "text",
+      "id": "primary_button_text",
+      "label": "Primary button text",
+      "default": "Shop New Arrivals"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_text",
+      "label": "Secondary button text",
+      "default": "Explore the Lookbook"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    }
+  ]
+}
+{% endschema %}

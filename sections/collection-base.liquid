@@ -1,0 +1,66 @@
+{{ 'base.css' | asset_url | stylesheet_tag }}
+
+<div class="collection-wrapper">
+  <div class="collection-header">
+    <h1 class="collection-title">{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <div class="collection-description">{{ collection.description }}</div>
+    {% endif %}
+  </div>
+
+  <div class="collection-products">
+    {% paginate collection.products by 12 %}
+      <div class="product-grid">
+        {% for product in collection.products %}
+          <div class="product-item">
+            <a href="{{ product.url }}">
+              {% if product.featured_media %}
+                <img src="{{ product.featured_media | image_url: width: 300 }}" alt="{{ product.title }}" loading="lazy">
+              {% endif %}
+              <h3>{{ product.title }}</h3>
+              <p class="price">{{ product.price | money }}</p>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+      
+      {% if paginate.pages > 1 %}
+        <nav class="pagination">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}">Previous</a>
+          {% endif %}
+          {% for part in paginate.parts %}
+            {% if part.is_link %}
+              <a href="{{ part.url }}">{{ part.title }}</a>
+            {% else %}
+              <span>{{ part.title }}</span>
+            {% endif %}
+          {% endfor %}
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}">Next</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</div>
+
+<style>
+.collection-wrapper { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.collection-title { font-size: 2rem; margin-bottom: 1rem; }
+.collection-description { margin-bottom: 2rem; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.product-item { text-align: center; }
+.product-item img { width: 100%; height: 300px; object-fit: cover; }
+.product-item h3 { margin: 10px 0 5px; }
+.price { font-weight: bold; color: #333; }
+.pagination { text-align: center; margin-top: 2rem; }
+.pagination a, .pagination span { margin: 0 5px; padding: 8px 12px; }
+</style>
+
+{% schema %}
+{
+  "name": "Collection Base",
+  "settings": []
+}
+{% endschema %}

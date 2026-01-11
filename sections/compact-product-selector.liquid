@@ -1,0 +1,408 @@
+<style>
+  .product-selector-container {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    color: #1a1a1a;
+    background-color: #ffffff;
+  }
+
+  .product-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .product-header-left {
+    flex: 1;
+  }
+
+  .product-title {
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .product-price {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+
+  .product-tax-info {
+    font-size: 12px;
+    color: #666;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+  }
+
+  .wishlist-icon {
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    flex-shrink: 0;
+    stroke: #1a1a1a;
+  }
+
+  .color-section {
+    margin-bottom: 48px;
+  }
+
+  .color-label {
+    font-size: 13px;
+    margin-bottom: 20px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  .color-label strong {
+    font-weight: 700;
+  }
+
+  .color-thumbnail-wrapper {
+    display: flex;
+    gap: 0;
+    margin-bottom: 20px;
+  }
+
+  .color-thumbnail {
+    width: 120px;
+    height: 160px;
+    border: 2px solid #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fafafa;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .color-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .view-similar-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 32px;
+  }
+
+  .view-similar-link {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    text-decoration: underline;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .view-similar-link:hover {
+    opacity: 0.6;
+  }
+
+  .size-section {
+    margin-bottom: 40px;
+  }
+
+  .size-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .size-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    width: calc(100% - 120px);
+  }
+
+  .size-option {
+    border: 1px solid #ccc;
+    padding: 14px 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+    letter-spacing: 0.3px;
+  }
+
+  .size-option:hover {
+    border-color: #1a1a1a;
+  }
+
+  .size-option.selected {
+    border-color: #1a1a1a;
+    background-color: #1a1a1a;
+    color: white;
+  }
+
+  .size-option.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .size-xl {
+    grid-column: 1;
+  }
+
+  .size-guide-link {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #1a1a1a;
+    text-decoration: underline;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    text-align: right;
+    padding-top: 14px;
+  }
+
+  .size-guide-link:hover {
+    opacity: 0.6;
+  }
+
+  .add-to-bag-btn {
+    width: 100%;
+    padding: 20px 24px;
+    background-color: #000;
+    color: white;
+    border: 1px solid #000;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 40px;
+  }
+
+  .add-to-bag-btn:hover {
+    background-color: #1a1a1a;
+  }
+
+  .product-description-section {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid #e8e8e8;
+  }
+
+  .description-heading {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    color: #1a1a1a;
+  }
+
+  .description-content {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.8;
+  }
+
+  .description-content p {
+    margin-bottom: 16px;
+  }
+
+  .description-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .description-content strong {
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  @media (max-width: 768px) {
+    .product-selector-container {
+      padding: 24px 16px;
+    }
+
+    .product-title {
+      font-size: 18px;
+    }
+
+    .product-price {
+      font-size: 24px;
+    }
+
+    .size-grid {
+      width: 100%;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .size-header {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .size-guide-link {
+      text-align: left;
+    }
+  }
+</style>
+
+<div class="product-selector-container">
+  <div class="product-header">
+    <div class="product-header-left">
+      <h1 class="product-title">TEDDY CARDIGAN</h1>
+      <div class="product-price">Rs. 1,799.00</div>
+      <p class="product-tax-info">MRP inclusive of all taxes</p>
+    </div>
+    <svg class="wishlist-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+    </svg>
+  </div>
+
+  <div class="color-section">
+    <p class="color-label">COLOUR: <strong>Cream</strong></p>
+    <div class="color-thumbnail-wrapper">
+      <div class="color-thumbnail">
+        <img src="https://via.placeholder.com/120x160?text=Teddy" alt="Cream">
+      </div>
+    </div>
+    <div class="view-similar-container">
+      <span class="view-similar-link">VIEW SIMILAR</span>
+    </div>
+  </div>
+
+  <div class="size-section">
+    <div class="size-header">
+      <div class="size-grid">
+        <button class="size-option" onclick="selectSize(this)">XXS</button>
+        <button class="size-option" onclick="selectSize(this)">XS</button>
+        <button class="size-option" onclick="selectSize(this)">S</button>
+        <button class="size-option" onclick="selectSize(this)">M</button>
+        <button class="size-option" onclick="selectSize(this)">L</button>
+        <button class="size-option size-xl" onclick="selectSize(this)">XL</button>
+      </div>
+      <span class="size-guide-link" onclick="handleSizeGuide()">SIZE GUIDE</span>
+    </div>
+  </div>
+
+  <button class="add-to-bag-btn" onclick="handleAddToCart()">ADD</button>
+
+  <div class="product-description-section">
+    <div class="description-heading">About This Piece</div>
+    <div class="description-content">
+      <p>The Teddy Cardigan is crafted for ultimate comfort and style. Made from a luxurious, ultra-soft knit fabric, it offers a cozy yet chic layering option for any season.</p>
+      <p><strong>Fabric Details:</strong><br>Composed of a premium blend of 70% polyester and 30% acrylic, this cardigan is designed for durability, warmth, and a gentle feel against the skin. Its anti-pilling finish ensures a long-lasting, smooth texture.</p>
+      <p><strong>Care Instructions:</strong><br>Machine wash cold on a delicate cycle. Lay flat to dry to maintain shape and softness. Do not bleach. Iron on low heat if needed.</p>
+      <p><strong>Styling Notes:</strong><br>Perfect for pairing with high-waisted jeans, a simple tee, or draped over a slip dress for an effortlessly elegant look.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function selectSize(button) {
+  const allButtons = document.querySelectorAll('.size-option');
+  allButtons.forEach(btn => btn.classList.remove('selected'));
+  button.classList.add('selected');
+}
+
+function handleSizeGuide() {
+  alert('Size Guide: XXS to XL available');
+}
+
+function handleAddToCart() {
+  const selectedSize = document.querySelector('.size-option.selected');
+  if (selectedSize) {
+    alert('Added to cart - Size: ' + selectedSize.textContent);
+  } else {
+    alert('Please select a size first');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const viewSimilarLink = document.querySelector('.view-similar-link');
+  if (viewSimilarLink) {
+    viewSimilarLink.style.cursor = 'pointer';
+    viewSimilarLink.addEventListener('click', function() {
+      alert('View similar products');
+    });
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "Compact Product Selector",
+  "settings": [
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "Product Title",
+      "default": "TEDDY CARDIGAN"
+    },
+    {
+      "type": "text",
+      "id": "product_price",
+      "label": "Product Price",
+      "default": "Rs. 1,799.00"
+    },
+    {
+      "type": "text",
+      "id": "tax_info",
+      "label": "Tax Information",
+      "default": "MRP inclusive of all taxes"
+    },
+    {
+      "type": "text",
+      "id": "color_name",
+      "label": "Color Name",
+      "default": "Cream"
+    },
+    {
+      "type": "image_picker",
+      "id": "color_image",
+      "label": "Color Image"
+    },
+    {
+      "type": "text",
+      "id": "about_product",
+      "label": "About the Product",
+      "default": "The Teddy Cardigan is crafted for ultimate comfort and style. Made from a luxurious, ultra-soft knit fabric, it offers a cozy yet chic layering option for any season."
+    },
+    {
+      "type": "text",
+      "id": "fabric_details",
+      "label": "Fabric Details",
+      "default": "Composed of a premium blend of 70% polyester and 30% acrylic, this cardigan is designed for durability, warmth, and a gentle feel against the skin. Its anti-pilling finish ensures a long-lasting, smooth texture."
+    },
+    {
+      "type": "text",
+      "id": "care_instructions",
+      "label": "Care Instructions",
+      "default": "Machine wash cold on a delicate cycle. Lay flat to dry to maintain shape and softness. Do not bleach. Iron on low heat if needed."
+    },
+    {
+      "type": "text",
+      "id": "styling_notes",
+      "label": "Styling Notes",
+      "default": "Perfect for pairing with high-waisted jeans, a simple tee, or draped over a slip dress for an effortlessly elegant look."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Compact Product Selector"
+    }
+  ]
+}
+{% endschema %}

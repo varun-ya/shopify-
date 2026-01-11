@@ -1,0 +1,182 @@
+<section id="faq" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 sm:mt-16 lg:mt-20 mb-16 sm:mb-20 lg:mb-24">
+  <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl ring-1 ring-black/10 bg-[#EEEDE8]">
+    <div class="relative p-4 sm:p-6 lg:p-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start">
+        <div class="lg:col-span-5">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight sm:leading-none font-semibold text-black tracking-tighter font-geist">
+            {{ section.settings.title | default: 'Questions.' }}
+          </h2>
+          <p class="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-black/80 font-geist leading-relaxed">
+            {{ section.settings.description | default: 'Answers about our products, policies, and process. Find our full FAQ page here.' }}
+          </p>
+          {% if section.settings.contact_link %}
+            <a href="{{ section.settings.contact_link }}" class="mt-4 sm:mt-6 inline-flex items-center gap-2 rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-sm sm:text-base font-medium tracking-tight text-white bg-black hover:bg-black/90 ring-1 ring-black/15 transition-all duration-200 min-h-[44px]">
+              <span class="font-geist">{{ section.settings.contact_text | default: 'Get in touch' }}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 sm:w-5 sm:h-5"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>
+            </a>
+          {% endif %}
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="space-y-3 sm:space-y-4">
+            <div class="rounded-xl sm:rounded-2xl ring-1 ring-black/10 bg-white/90" data-accordion-item>
+              <button type="button" class="w-full flex items-start sm:items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 lg:p-6 text-left min-h-[60px] sm:min-h-[70px]" aria-expanded="false" data-accordion="custom">
+                <span class="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-black font-geist leading-tight pr-2">
+                  How do I find my perfect fit?
+                </span>
+                <span class="shrink-0 mt-1 sm:mt-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" data-icon="plus" class="lucide lucide-plus w-5 h-5 sm:w-6 sm:h-6 text-black/70"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="minus" data-icon="minus" class="lucide lucide-minus w-5 h-5 sm:w-6 sm:h-6 text-black/70 hidden"><path d="M5 12h14"></path></svg>
+                </span>
+              </button>
+              <div class="px-4 sm:px-5 lg:px-6 pb-4 sm:pb-5 lg:pb-6 text-sm sm:text-base text-black/70 font-geist hidden leading-relaxed" data-qa="a">
+                We recommend using our detailed size guide, available on every product page. It includes specific garment measurements and model fit notes to help you compare. For personalized advice, you can always contact our support team.
+              </div>
+            </div>
+            
+            <div class="rounded-xl sm:rounded-2xl ring-1 ring-black/10 bg-white/90" data-accordion-item>
+              <button type="button" class="w-full flex items-start sm:items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 lg:p-6 text-left min-h-[60px] sm:min-h-[70px]" aria-expanded="false" data-accordion="custom">
+                <span class="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-black font-geist leading-tight pr-2">
+                  What is your return policy?
+                </span>
+                <span class="shrink-0 mt-1 sm:mt-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" data-icon="plus" class="lucide lucide-plus w-5 h-5 sm:w-6 sm:h-6 text-black/70"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="minus" data-icon="minus" class="lucide lucide-minus w-5 h-5 sm:w-6 sm:h-6 text-black/70 hidden"><path d="M5 12h14"></path></svg>
+                </span>
+              </button>
+              <div class="px-4 sm:px-5 lg:px-6 pb-4 sm:pb-5 lg:pb-6 text-sm sm:text-base text-black/70 font-geist hidden leading-relaxed" data-qa="a">
+                We offer free and easy 30-day returns or exchanges for all domestic orders. Items must be in unworn, original condition. Visit our returns portal to begin the process.
+              </div>
+            </div>
+            
+            <div class="rounded-xl sm:rounded-2xl ring-1 ring-black/10 bg-white/90" data-accordion-item>
+              <button type="button" class="w-full flex items-start sm:items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 lg:p-6 text-left min-h-[60px] sm:min-h-[70px]" aria-expanded="false" data-accordion="custom">
+                <span class="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-black font-geist leading-tight pr-2">
+                  When will my order ship?
+                </span>
+                <span class="shrink-0 mt-1 sm:mt-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" data-icon="plus" class="lucide lucide-plus w-5 h-5 sm:w-6 sm:h-6 text-black/70"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="minus" data-icon="minus" class="lucide lucide-minus w-5 h-5 sm:w-6 sm:h-6 text-black/70 hidden"><path d="M5 12h14"></path></svg>
+                </span>
+              </button>
+              <div class="px-4 sm:px-5 lg:px-6 pb-4 sm:pb-5 lg:pb-6 text-sm sm:text-base text-black/70 font-geist hidden leading-relaxed" data-qa="a">
+                Orders are processed within 1-2 business days. Standard domestic shipping typically arrives in 3-5 business days. You will receive a shipping confirmation email with tracking once your order is on its way.
+              </div>
+            </div>
+            
+            <div class="rounded-xl sm:rounded-2xl ring-1 ring-black/10 bg-white/90" data-accordion-item>
+              <button type="button" class="w-full flex items-start sm:items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 lg:p-6 text-left min-h-[60px] sm:min-h-[70px]" aria-expanded="false" data-accordion="custom">
+                <span class="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-black font-geist leading-tight pr-2">
+                  Can I change or cancel my order after placing it?
+                </span>
+                <span class="shrink-0 mt-1 sm:mt-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" data-icon="plus" class="lucide lucide-plus w-5 h-5 sm:w-6 sm:h-6 text-black/70"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="minus" data-icon="minus" class="lucide lucide-minus w-5 h-5 sm:w-6 sm:h-6 text-black/70 hidden"><path d="M5 12h14"></path></svg>
+                </span>
+              </button>
+              <div class="px-4 sm:px-5 lg:px-6 pb-4 sm:pb-5 lg:pb-6 text-sm sm:text-base text-black/70 font-geist hidden leading-relaxed" data-qa="a">
+                Our fulfillment team works quickly, but we will do our best to accommodate any changes. Please contact us at support@fashionora.com immediately after placing your order with your request.
+              </div>
+            </div>
+            
+            <div class="rounded-xl sm:rounded-2xl ring-1 ring-black/10 bg-white/90" data-accordion-item>
+              <button type="button" class="w-full flex items-start sm:items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 lg:p-6 text-left min-h-[60px] sm:min-h-[70px]" aria-expanded="false" data-accordion="custom">
+                <span class="text-sm sm:text-base lg:text-lg font-semibold tracking-tight text-black font-geist leading-tight pr-2">
+                  What materials do you use?
+                </span>
+                <span class="shrink-0 mt-1 sm:mt-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" data-icon="plus" class="lucide lucide-plus w-5 h-5 sm:w-6 sm:h-6 text-black/70"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="minus" data-icon="minus" class="lucide lucide-minus w-5 h-5 sm:w-6 sm:h-6 text-black/70 hidden"><path d="M5 12h14"></path></svg>
+                </span>
+              </button>
+              <div class="px-4 sm:px-5 lg:px-6 pb-4 sm:pb-5 lg:pb-6 text-sm sm:text-base text-black/70 font-geist hidden leading-relaxed" data-qa="a">
+                We prioritize natural and sustainable fibers, including GOTS-certified organic cotton, RWS-certified merino wool, and recycled materials. You can find detailed fabric composition on each product page.
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const accordionButtons = document.querySelectorAll('[data-accordion="custom"]');
+    
+    accordionButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const item = this.closest('[data-accordion-item]');
+        const content = item.querySelector('[data-qa="a"]');
+        const plusIcon = this.querySelector('[data-icon="plus"]');
+        const minusIcon = this.querySelector('[data-icon="minus"]');
+        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+        
+        // Close all other items
+        accordionButtons.forEach(otherButton => {
+          if (otherButton !== this) {
+            const otherItem = otherButton.closest('[data-accordion-item]');
+            const otherContent = otherItem.querySelector('[data-qa="a"]');
+            const otherPlusIcon = otherButton.querySelector('[data-icon="plus"]');
+            const otherMinusIcon = otherButton.querySelector('[data-icon="minus"]');
+            
+            otherButton.setAttribute('aria-expanded', 'false');
+            otherContent.classList.add('hidden');
+            otherPlusIcon.classList.remove('hidden');
+            otherMinusIcon.classList.add('hidden');
+          }
+        });
+        
+        // Toggle current item
+        if (isExpanded) {
+          this.setAttribute('aria-expanded', 'false');
+          content.classList.add('hidden');
+          plusIcon.classList.remove('hidden');
+          minusIcon.classList.add('hidden');
+        } else {
+          this.setAttribute('aria-expanded', 'true');
+          content.classList.remove('hidden');
+          plusIcon.classList.add('hidden');
+          minusIcon.classList.remove('hidden');
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Questions."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Answers about our products, policies, and process. Find our full FAQ page here."
+    },
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "Contact Link"
+    },
+    {
+      "type": "text",
+      "id": "contact_text",
+      "label": "Contact Button Text",
+      "default": "Get in touch"
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ"
+    }
+  ]
+}
+{% endschema %}

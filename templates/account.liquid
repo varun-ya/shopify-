@@ -1,0 +1,174 @@
+{% comment %}
+  Account page template
+{% endcomment %}
+
+{% section 'navbar' %}
+
+<div class="relative bg-[#F9F8F4] min-h-screen py-16 md:py-24 pt-20 sm:pt-24 md:pt-28">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold text-black tracking-tight font-geist mb-2">My Account</h1>
+      <p class="text-sm text-black/60 font-geist">Welcome back, {{ customer.first_name }}!</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Account Overview -->
+      <div class="lg:col-span-2">
+        <div class="sm:p-8 ring-1 ring-black/10 bg-[#EEEDE8] rounded-3xl pt-6 pr-6 pb-6 pl-6 mb-8">
+          <h2 class="text-xl font-semibold text-black tracking-tight font-geist mb-6">Account Details</h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-black/80 mb-2 font-geist">Name</label>
+              <p class="text-black font-geist">{{ customer.first_name }} {{ customer.last_name }}</p>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-black/80 mb-2 font-geist">Email</label>
+              <p class="text-black font-geist">{{ customer.email }}</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex gap-3">
+            <a href="{{ routes.account_addresses_url }}" class="inline-flex items-center gap-2 rounded-full border-2 border-black/20 text-black px-4 py-2 text-sm font-medium hover:bg-black hover:text-white transition-all duration-300 font-geist">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Manage Addresses
+            </a>
+            <a href="{{ routes.account_logout_url }}" class="inline-flex items-center gap-2 rounded-full border-2 border-black/20 text-black px-4 py-2 text-sm font-medium hover:bg-red-500 hover:text-white hover:border-red-500 transition-all duration-300 font-geist">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16,17 21,12 16,7"></polyline>
+                <line x1="21" x2="9" y1="12" y2="12"></line>
+              </svg>
+              Sign Out
+            </a>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="sm:p-8 ring-1 ring-black/10 bg-[#EEEDE8] rounded-3xl pt-6 pr-6 pb-6 pl-6">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-semibold text-black tracking-tight font-geist">Recent Orders</h2>
+            <a href="{{ routes.account_url }}/orders" class="text-sm text-black/70 hover:text-black transition font-geist">View all</a>
+          </div>
+
+          {% if customer.orders.size > 0 %}
+            <div class="space-y-4">
+              {% for order in customer.orders limit: 3 %}
+                <div class="rounded-xl border border-black/10 bg-white/90 p-4">
+                  <div class="flex items-center justify-between mb-2">
+                    <div>
+                      <p class="text-sm font-semibold text-black font-geist">Order #{{ order.name }}</p>
+                      <p class="text-xs text-black/60 font-geist">{{ order.created_at | date: "%B %d, %Y" }}</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-sm font-semibold text-black font-geist">{{ order.total_price | money }}</p>
+                      <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium
+                        {% case order.fulfillment_status %}
+                          {% when 'fulfilled' %}
+                            bg-green-100 text-green-800
+                          {% when 'partial' %}
+                            bg-yellow-100 text-yellow-800
+                          {% else %}
+                            bg-gray-100 text-gray-800
+                        {% endcase %}
+                        font-geist">
+                        {% if order.fulfillment_status %}
+                          {{ order.fulfillment_status | capitalize }}
+                        {% else %}
+                          Unfulfilled
+                        {% endif %}
+                      </span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <p class="text-xs text-black/60 font-geist">{{ order.line_items.size }} item{% if order.line_items.size > 1 %}s{% endif %}</p>
+                    <a href="{{ order.customer_url }}" class="text-xs text-black hover:text-black/70 font-semibold transition font-geist">View details</a>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="text-center py-8">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-12 w-12 text-black/30 mx-auto mb-4">
+                <circle cx="8" cy="21" r="1"></circle>
+                <circle cx="19" cy="21" r="1"></circle>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+              </svg>
+              <p class="text-black/60 font-geist mb-4">No orders yet</p>
+              <a href="/collections/all" class="inline-flex items-center gap-2 rounded-full bg-black text-white px-6 py-3 text-sm font-semibold hover:bg-white hover:text-black hover:scale-105 transition-all duration-300 font-geist">
+                Start Shopping
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Quick Actions Sidebar -->
+      <div class="space-y-6">
+        <div class="sm:p-6 ring-1 ring-black/10 bg-[#EEEDE8] rounded-3xl pt-4 pr-4 pb-4 pl-4">
+          <h3 class="text-lg font-semibold text-black tracking-tight font-geist mb-4">Quick Actions</h3>
+          <div class="space-y-3">
+            <a href="/collections/all" class="flex items-center gap-3 p-3 rounded-xl hover:bg-black/5 transition group">
+              <div class="h-8 w-8 rounded-full bg-black/10 flex items-center justify-center group-hover:bg-black group-hover:text-white transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                  <circle cx="8" cy="21" r="1"></circle>
+                  <circle cx="19" cy="21" r="1"></circle>
+                  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                </svg>
+              </div>
+              <span class="text-sm font-medium text-black font-geist">Shop Now</span>
+            </a>
+            <a href="/pages/returns-policy" class="flex items-center gap-3 p-3 rounded-xl hover:bg-black/5 transition group">
+              <div class="h-8 w-8 rounded-full bg-black/10 flex items-center justify-center group-hover:bg-black group-hover:text-white transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                  <polyline points="9,14 4,9 9,4"></polyline>
+                  <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+                </svg>
+              </div>
+              <span class="text-sm font-medium text-black font-geist">Returns</span>
+            </a>
+            <a href="/pages/contact" class="flex items-center gap-3 p-3 rounded-xl hover:bg-black/5 transition group">
+              <div class="h-8 w-8 rounded-full bg-black/10 flex items-center justify-center group-hover:bg-black group-hover:text-white transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>
+                </svg>
+              </div>
+              <span class="text-sm font-medium text-black font-geist">Support</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Account Stats -->
+        <div class="sm:p-6 ring-1 ring-black/10 bg-[#EEEDE8] rounded-3xl pt-4 pr-4 pb-4 pl-4">
+          <h3 class="text-lg font-semibold text-black tracking-tight font-geist mb-4">Account Summary</h3>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-black/70 font-geist">Total Orders</span>
+              <span class="text-sm font-semibold text-black font-geist">{{ customer.orders.size }}</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-black/70 font-geist">Member Since</span>
+              <span class="text-sm font-semibold text-black font-geist">{{ customer.created_at | date: "%Y" }}</span>
+            </div>
+            {% if customer.total_spent > 0 %}
+            <div class="flex items-center justify-between">
+              <span class="text-sm text-black/70 font-geist">Total Spent</span>
+              <span class="text-sm font-semibold text-black font-geist">{{ customer.total_spent | money }}</span>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

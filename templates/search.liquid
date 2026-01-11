@@ -1,0 +1,205 @@
+{% section 'navbar' %}
+
+<div class="min-h-screen bg-[#F9F8F4] py-8 lg:py-16 pt-20 sm:pt-24 md:pt-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Search Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+        Search Results
+      </h1>
+      {% if search.performed %}
+        <p class="text-lg text-gray-600">
+          {% if search.results_count == 0 %}
+            No results found for "{{ search.terms | escape }}"
+          {% else %}
+            {{ search.results_count }} 
+            {% if search.results_count == 1 %}result{% else %}results{% endif %} 
+            for "{{ search.terms | escape }}"
+          {% endif %}
+        </p>
+      {% endif %}
+    </div>
+
+    <!-- Search Form -->
+    <div class="max-w-2xl mx-auto mb-12">
+      <form action="{{ routes.search_url }}" method="get" class="relative">
+        <input
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="Search products..."
+          class="w-full px-6 py-4 text-lg border border-gray-300 rounded-2xl focus:ring-2 focus:ring-black focus:border-transparent pr-16"
+          autocomplete="off"
+        >
+        <button
+          type="submit"
+          class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black text-white px-6 py-2 rounded-xl hover:bg-gray-800 transition-colors"
+        >
+          <i data-lucide="search" class="h-5 w-5"></i>
+        </button>
+      </form>
+    </div>
+
+    {% if search.performed %}
+      {% if search.results_count > 0 %}
+        <!-- Search Results -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
+          {% for item in search.results %}
+            {% case item.object_type %}
+              {% when 'product' %}
+                <div class="group">
+                  <a href="{{ item.url }}" class="block">
+                    <div class="aspect-square bg-white rounded-2xl overflow-hidden shadow-sm group-hover:shadow-lg transition-shadow duration-300 mb-4">
+                      {% if item.featured_media %}
+                        <img
+                          src="{{ item.featured_media | image_url: width: 400 }}"
+                          alt="{{ item.featured_media.alt | escape }}"
+                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          loading="lazy"
+                        >
+                      {% else %}
+                        <div class="w-full h-full bg-gray-100 flex items-center justify-center">
+                          <span class="text-gray-400">No image</span>
+                        </div>
+                      {% endif %}
+                      
+                      <!-- Sale Badge -->
+                      {% if item.compare_at_price > item.price %}
+                        <div class="absolute top-3 left-3 bg-red-500 text-white text-xs font-medium px-2 py-1 rounded">
+                          Sale
+                        </div>
+                      {% endif %}
+                    </div>
+                    
+                    <div class="space-y-2">
+                      {% if item.vendor != blank %}
+                        <p class="text-sm text-gray-500">{{ item.vendor }}</p>
+                      {% endif %}
+                      
+                      <h3 class="font-medium text-gray-900 group-hover:text-gray-700 transition-colors">
+                        {{ item.title }}
+                      </h3>
+                      
+                      <div class="flex items-center space-x-2">
+                        <span class="font-semibold text-gray-900">
+                          {{ item.price | money }}
+                        </span>
+                        {% if item.compare_at_price > item.price %}
+                          <span class="text-sm text-gray-500 line-through">
+                            {{ item.compare_at_price | money }}
+                          </span>
+                        {% endif %}
+                      </div>
+                      
+                      {% unless item.available %}
+                        <p class="text-sm text-red-600 font-medium">Sold out</p>
+                      {% endunless %}
+                    </div>
+                  </a>
+                </div>
+              {% when 'article' %}
+                <div class="group">
+                  <a href="{{ item.url }}" class="block">
+                    <div class="aspect-video bg-white rounded-2xl overflow-hidden shadow-sm group-hover:shadow-lg transition-shadow duration-300 mb-4">
+                      {% if item.image %}
+                        <img
+                          src="{{ item.image | image_url: width: 400 }}"
+                          alt="{{ item.image.alt | escape }}"
+                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          loading="lazy"
+                        >
+                      {% else %}
+                        <div class="w-full h-full bg-gray-100 flex items-center justify-center">
+                          <i data-lucide="file-text" class="h-12 w-12 text-gray-400"></i>
+                        </div>
+                      {% endif %}
+                    </div>
+                    
+                    <div class="space-y-2">
+                      <span class="text-xs text-gray-500 uppercase tracking-wide">Article</span>
+                      <h3 class="font-medium text-gray-900 group-hover:text-gray-700 transition-colors">
+                        {{ item.title }}
+                      </h3>
+                      {% if item.summary != blank %}
+                        <p class="text-sm text-gray-600 line-clamp-2">
+                          {{ item.summary | strip_html | truncate: 100 }}
+                        </p>
+                      {% endif %}
+                    </div>
+                  </a>
+                </div>
+              {% when 'page' %}
+                <div class="group">
+                  <a href="{{ item.url }}" class="block">
+                    <div class="aspect-video bg-white rounded-2xl overflow-hidden shadow-sm group-hover:shadow-lg transition-shadow duration-300 mb-4 flex items-center justify-center">
+                      <i data-lucide="file" class="h-12 w-12 text-gray-400"></i>
+                    </div>
+                    
+                    <div class="space-y-2">
+                      <span class="text-xs text-gray-500 uppercase tracking-wide">Page</span>
+                      <h3 class="font-medium text-gray-900 group-hover:text-gray-700 transition-colors">
+                        {{ item.title }}
+                      </h3>
+                      {% if item.content != blank %}
+                        <p class="text-sm text-gray-600 line-clamp-2">
+                          {{ item.content | strip_html | truncate: 100 }}
+                        </p>
+                      {% endif %}
+                    </div>
+                  </a>
+                </div>
+            {% endcase %}
+          {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if paginate.pages > 1 %}
+          <div class="mt-16">
+            {% render 'pagination', paginate: paginate %}
+          </div>
+        {% endif %}
+      {% else %}
+        <!-- No Results -->
+        <div class="text-center py-16">
+          <div class="max-w-md mx-auto">
+            <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <i data-lucide="search" class="h-12 w-12 text-gray-400"></i>
+            </div>
+            <h2 class="text-2xl font-semibold text-gray-900 mb-4">
+              No results found
+            </h2>
+            <p class="text-gray-600 mb-8">
+              Try adjusting your search terms or browse our collections.
+            </p>
+            <a 
+              href="{{ routes.all_products_collection_url }}" 
+              class="inline-flex items-center px-6 py-3 bg-black text-white font-medium rounded-lg hover:bg-gray-800 transition-colors"
+            >
+              Browse all products
+              <i data-lucide="arrow-right" class="ml-2 h-4 w-4"></i>
+            </a>
+          </div>
+        </div>
+      {% endif %}
+    {% else %}
+      <!-- Search Suggestions -->
+      <div class="text-center py-16">
+        <div class="max-w-md mx-auto">
+          <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i data-lucide="search" class="h-12 w-12 text-gray-400"></i>
+          </div>
+          <h2 class="text-2xl font-semibold text-gray-900 mb-4">
+            What are you looking for?
+          </h2>
+          <p class="text-gray-600 mb-8">
+            Search for products, articles, or pages.
+          </p>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% paginate search.results by 24 %}
+  <!-- Pagination content is handled above -->
+{% endpaginate %}

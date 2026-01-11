@@ -1,0 +1,551 @@
+{%- comment -%}
+  Hero Banner Section
+  - Displays hero image with gradient overlay
+  - Includes navbar, promotional badge, title, description, and CTA buttons
+  - Features AI, trend, budget, and privacy benefit cards
+{%- endcomment -%}
+
+<style>
+  @keyframes headerGlow {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+    50% { box-shadow: 0 0 40px rgba(255, 255, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+  }
+
+  @keyframes slideInMenu {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideOutMenu {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+  
+  nav {
+    animation: headerGlow 3s ease-in-out infinite;
+  }
+
+  #mobileNav {
+    animation: slideInMenu 0.3s ease-out forwards;
+  }
+
+  #mobileNav.hidden {
+    animation: slideOutMenu 0.3s ease-out forwards;
+  }
+  
+  .hamburger-lines span {
+    background-color: #ffffff;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  #menuBtn:hover .hamburger-lines span:nth-child(1) {
+    transform: rotate(45deg) translateY(10px);
+  }
+  
+  #menuBtn:hover .hamburger-lines span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  #menuBtn:hover .hamburger-lines span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-10px);
+  }
+
+  /* Responsive improvements */
+  @media (max-width: 1024px) {
+    nav {
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    nav {
+      padding-top: 4px;
+      padding-bottom: 4px;
+    }
+  }
+</style>
+
+<nav class="fixed top-0 left-0 right-0 z-50 bg-transparent m-0 p-0 shadow-2xl">
+  <div class="mx-auto w-full max-w-full px-2 sm:px-3 md:px-4 lg:px-6 xl:px-8">
+    <div class="flex h-12 sm:h-14 md:h-16 lg:h-20 items-center justify-between">
+      <a href="{{ routes.root_url }}" class="flex items-center gap-2 sm:gap-3 group flex-shrink-0">
+        {% if section.settings.logo %}
+          <div class="p-1.5 sm:p-2 rounded-lg bg-transparent group-hover:shadow-lg group-hover:shadow-white/50 transition-all duration-300">
+            <img src="{{ section.settings.logo | image_url: width: 40 }}" alt="{{ shop.name }}" class="h-5 sm:h-6 md:h-8 w-auto">
+          </div>
+        {% endif %}
+        <div class="flex flex-col justify-center">
+          <span class="uppercase text-xs sm:text-sm md:text-base lg:text-lg font-black tracking-tight text-white transition-colors duration-300 line-clamp-1">
+            {% if section.settings.brand_name != blank %}
+              {{ section.settings.brand_name }}
+            {% else %}
+              Fashionora
+            {% endif %}
+          </span>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-0.5 xl:gap-1">
+        <a href="/collections/all" class="px-3 xl:px-4 py-2 rounded-lg text-xs xl:text-sm font-semibold text-white hover:bg-white/10 transition-all duration-300 font-geist whitespace-nowrap">
+          Collections
+        </a>
+        <div class="relative dropdown-container" data-dropdown="men">
+          <button class="dropdown-trigger px-3 xl:px-4 py-2 rounded-lg text-xs xl:text-sm font-semibold text-white hover:bg-white/10 transition-all duration-300 font-geist cursor-pointer whitespace-nowrap">
+            Men
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-white rounded-2xl ring-1 ring-gray-200 shadow-xl opacity-0 invisible transition-all duration-200 z-50">
+            <div class="p-3 space-y-1">
+              <a href="/collections/shirt" class="dropdown-item block px-3 py-2 text-xs xl:text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition font-geist">Shirts</a>
+              <a href="/collections/tshirts" class="dropdown-item block px-3 py-2 text-xs xl:text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition font-geist">Tshirts</a>
+              <a href="/collections/jacket" class="dropdown-item block px-3 py-2 text-xs xl:text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition font-geist">Jackets</a>
+              <a href="/collections/mens-pant" class="dropdown-item block px-3 py-2 text-xs xl:text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition font-geist">Pants</a>
+              <a href="/collections/suit" class="dropdown-item block px-3 py-2 text-xs xl:text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition font-geist">Suits</a>
+              <div class="border-t border-gray-200 my-2"></div>
+              <a href="/collections/mens-all" class="dropdown-item block px-3 py-2 text-xs xl:text-sm font-semibold text-gray-900 hover:bg-gray-100 rounded-lg transition font-geist">View All</a>
+            </div>
+          </div>
+        </div>
+        <div class="relative dropdown-container" data-dropdown="women">
+          <button class="dropdown-trigger px-3 xl:px-4 py-2 rounded-lg text-xs xl:text-sm font-semibold text-white hover:bg-white/10 transition-all duration-300 font-geist cursor-pointer whitespace-nowrap">
+            Women
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-white rounded-2xl ring-1 ring-gray-200 shadow-xl opacity-0 invisible transition-all duration-200 z-50">
+            <div class="p-3 space-y-1">
+              <a href="/collections/dresses" class="dropdown-item block px-3 py-2 text-xs xl:text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition font-geist">Dresses</a>
+              <a href="/collections/formals" class="dropdown-item block px-3 py-2 text-xs xl:text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition font-geist">Formals</a>
+              <a href="/collections/traditional" class="dropdown-item block px-3 py-2 text-xs xl:text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition font-geist">Traditional</a>
+              <a href="/collections/tops" class="dropdown-item block px-3 py-2 text-xs xl:text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition font-geist">Tops</a>
+              <a href="/collections/pants" class="dropdown-item block px-3 py-2 text-xs xl:text-sm text-gray-700 hover:bg-gray-100 rounded-lg transition font-geist">Bottom wear</a>
+              <div class="border-t border-gray-200 my-2"></div>
+              <a href="/collections/all" class="dropdown-item block px-3 py-2 text-xs xl:text-sm font-semibold text-gray-900 hover:bg-gray-100 rounded-lg transition font-geist">View All</a>
+            </div>
+          </div>
+        </div>
+        <a href="/collections/new" class="px-3 xl:px-4 py-2 rounded-lg text-xs xl:text-sm font-semibold text-white hover:bg-white/10 transition-all duration-300 font-geist whitespace-nowrap">
+          New
+        </a>
+        <a href="/pages/about-us" class="px-3 xl:px-4 py-2 rounded-lg text-xs xl:text-sm font-semibold text-white hover:bg-white/10 transition-all duration-300 font-geist whitespace-nowrap">
+          About Us
+        </a>
+      </div>
+
+      <div class="hidden md:flex items-center gap-1.5 lg:gap-2 xl:gap-3">
+        {% if shop.customer_accounts_enabled %}
+          <a href="/account/login" class="text-xs xl:text-sm font-semibold text-white hover:text-white/80 transition-colors duration-300 font-geist px-2 py-1 whitespace-nowrap">
+            {% if customer %}
+              {{ 'customer.account.title' | t }}
+            {% else %}
+              Sign in
+            {% endif %}
+          </a>
+        {% endif %}
+        <a href="/collections/all" class="inline-flex items-center gap-1 rounded-lg px-4 lg:px-6 py-2 lg:py-2.5 text-xs lg:text-sm font-bold hover:scale-105 transition-all duration-300 font-geist shadow-lg hover:shadow-xl whitespace-nowrap" style="background-color: rgb(249 248 244); color: #000;">
+          Shop now
+        </a>
+        <a href="{{ routes.cart_url }}" class="inline-flex items-center justify-center w-10 h-10 lg:w-11 lg:h-11 rounded-lg hover:bg-white/10 transition-all duration-300 border border-white/20 hover:border-white/40" aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" lg="20" fill="currentColor" viewBox="0 0 256 256" class="text-white"><path d="M104,216a16,16,0,1,1-16-16A16,16,0,0,1,104,216Zm88-16a16,16,0,1,0,16,16A16,16,0,0,0,192,200ZM239.71,74.14l-25.64,92.28A24.06,24.06,0,0,1,191,184H92.16A24.06,24.06,0,0,1,69,166.42L33.92,40H16a8,8,0,0,1,0-16H40a8,8,0,0,1,7.71,5.86L57.19,64H232a8,8,0,0,1,7.71,10.14ZM221.47,80H61.64l22.81,82.14A8,8,0,0,0,92.16,168H191a8,8,0,0,0,7.71-5.86Z"></path></svg>
+        </a>
+      </div>
+
+      <button id="menuBtn" onclick="toggleMobileMenu()" class="lg:hidden inline-flex h-10 sm:h-11 w-10 sm:w-11 items-center justify-center rounded-lg border border-white/20 hover:bg-white/10 hover:border-white/40 transition-all duration-300" aria-label="Open menu">
+        <svg id="hamburgerIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-white transition-all duration-300"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <svg id="closeIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" class="text-white transition-all duration-300 hidden absolute"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"></path></svg>
+      </button>
+    </div>
+
+    <div class="mobileNav lg:hidden hidden bg-gradient-to-b from-black/80 to-black/90 backdrop-blur-md border-t border-white/10 mt-0 pt-3 sm:pt-4 pb-4 sm:pb-6 px-2 absolute top-full left-0 right-0 z-50 w-full max-w-full overflow-x-hidden">
+      <div class="grid gap-1.5 sm:gap-2">
+        <a href="/collections/all" class="px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-sm sm:text-base font-semibold text-white hover:bg-white/15 transition-all duration-300 font-geist block">
+          Collections
+        </a>
+        
+        <!-- Mobile Men Dropdown -->
+        <div class="mobile-dropdown" data-dropdown="mobile-men">
+          <button class="mobile-dropdown-trigger w-full flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-sm sm:text-base font-semibold text-white hover:bg-white/15 transition-all duration-300 font-geist">
+            Men
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mobile-dropdown-icon transition-transform duration-300"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="mobile-dropdown-menu hidden bg-white/5 border-l-2 border-white/20 ml-3 sm:ml-4 mt-1">
+            <a href="/collections/shirt" class="block px-3 sm:px-4 py-2 text-xs sm:text-sm text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 font-geist">Shirts</a>
+            <a href="/collections/tshirts" class="block px-3 sm:px-4 py-2 text-xs sm:text-sm text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 font-geist">Tshirts</a>
+            <a href="/collections/jacket" class="block px-3 sm:px-4 py-2 text-xs sm:text-sm text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 font-geist">Jackets</a>
+            <a href="/collections/mens-pant" class="block px-3 sm:px-4 py-2 text-xs sm:text-sm text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 font-geist">Pants</a>
+            <a href="/collections/suit" class="block px-3 sm:px-4 py-2 text-xs sm:text-sm text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 font-geist">Suits</a>
+            <a href="/collections/mens-all" class="block px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 transition-all duration-300 font-geist border-t border-white/10 mt-1">View All</a>
+          </div>
+        </div>
+        
+        <!-- Mobile Women Dropdown -->
+        <div class="mobile-dropdown" data-dropdown="mobile-women">
+          <button class="mobile-dropdown-trigger w-full flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-sm sm:text-base font-semibold text-white hover:bg-white/15 transition-all duration-300 font-geist">
+            Women
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mobile-dropdown-icon transition-transform duration-300"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="mobile-dropdown-menu hidden bg-white/5 border-l-2 border-white/20 ml-3 sm:ml-4 mt-1">
+            <a href="/collections/dresses" class="block px-3 sm:px-4 py-2 text-xs sm:text-sm text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 font-geist">Dresses</a>
+            <a href="/collections/formals" class="block px-3 sm:px-4 py-2 text-xs sm:text-sm text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 font-geist">Formals</a>
+            <a href="/collections/traditional" class="block px-3 sm:px-4 py-2 text-xs sm:text-sm text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 font-geist">Traditional</a>
+            <a href="/collections/tops" class="block px-3 sm:px-4 py-2 text-xs sm:text-sm text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 font-geist">Tops</a>
+            <a href="/collections/pants" class="block px-3 sm:px-4 py-2 text-xs sm:text-sm text-white/80 hover:text-white hover:bg-white/10 transition-all duration-300 font-geist">Bottom wear</a>
+            <a href="/collections/all" class="block px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white/90 hover:text-white hover:bg-white/10 transition-all duration-300 font-geist border-t border-white/10 mt-1">View All</a>
+          </div>
+        </div>
+        
+        <a href="/collections/new" class="px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-sm sm:text-base font-semibold text-white hover:bg-white/15 transition-all duration-300 font-geist block">
+          New
+        </a>
+        <a href="/pages/about-us" class="px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-sm sm:text-base font-semibold text-white hover:bg-white/15 transition-all duration-300 font-geist block">
+          About Us
+        </a>
+        <div class="border-t border-white/10 my-2 sm:my-3"></div>
+        <div class="flex flex-col gap-2 sm:gap-3 pt-2">
+          {% if shop.customer_accounts_enabled %}
+            <a href="/account/login" class="text-xs sm:text-sm font-semibold text-white/80 hover:text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg hover:bg-white/10 transition-all duration-300 font-geist">
+              {% if customer %}
+                {{ 'customer.account.title' | t }}
+              {% else %}
+                Sign in
+              {% endif %}
+            </a>
+          {% endif %}
+          <div class="flex items-center gap-2">
+            <a href="/collections/all" class="flex-1 inline-flex items-center justify-center gap-1 rounded-lg px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold hover:scale-105 transition-all duration-300 font-geist shadow-lg hover:shadow-xl" style="background-color: rgb(249 248 244); color: #000;">
+              Shop now
+            </a>
+            <a href="{{ routes.cart_url }}" class="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg hover:bg-white/10 transition-all duration-300 border border-white/20 hover:border-white/40" aria-label="Cart">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" class="text-white"><path d="M104,216a16,16,0,1,1-16-16A16,16,0,0,1,104,216Zm88-16a16,16,0,1,0,16,16A16,16,0,0,0,192,200ZM239.71,74.14l-25.64,92.28A24.06,24.06,0,0,1,191,184H92.16A24.06,24.06,0,0,1,69,166.42L33.92,40H16a8,8,0,0,1,0-16H40a8,8,0,0,1,7.71,5.86L57.19,64H232a8,8,0,0,1,7.71,10.14ZM221.47,80H61.64l22.81,82.14A8,8,0,0,0,92.16,168H191a8,8,0,0,0,7.71-5.86Z"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="relative top-0 m-0 p-0">
+  <div class="absolute inset-0">
+    {% if section.settings.hero_image %}
+      <img src="{{ section.settings.hero_image | image_url: width: 3840 }}" alt="Runway fashion show backdrop" class="w-full h-full object-cover">
+    {% else %}
+      <img src="{{ 'head.jpg' | asset_url }}" alt="Runway fashion show backdrop" class="w-full h-full object-cover">
+    {% endif %}
+    <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/80"></div>
+  </div>
+
+  <section class="relative z-10 section-spacing-lg">
+    <div class="max-w-5xl text-center mx-auto px-3 sm:px-4 md:px-6 lg:px-8 pt-16 xs:pt-18 sm:pt-16 md:pt-20 lg:pt-24 pb-4 sm:pb-6 md:pb-8 lg:pb-12">
+     
+
+      <h1 class="mt-4 sm:mt-3 md:mt-4 text-xl xs:text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-roboto-mono font-light tracking-tighter leading-tight" style="color: #F9F8F4;">
+        {{ section.settings.hero_title | default: 'Effortless Now.
+Designed for Forever.' }}
+      </h1>
+      <p class="mx-auto mt-2 sm:mt-3 md:mt-4 max-w-3xl text-xs xs:text-sm sm:text-base md:text-lg font-geist leading-relaxed" style="color: #F9F8F4;">
+        {{ section.settings.hero_description | default: 'Discover timeless silhouettes, modern textures, and considered details. Pieces created to move with you, season after season.' }}
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 md:gap-4 mt-6 sm:mt-8 md:mt-10 items-center justify-center px-2 sm:px-0">
+        <a href="{{ section.settings.primary_button_link | default: '/collections/all' }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-white text-black px-6 sm:px-8 py-2.5 sm:py-3.5 text-xs sm:text-sm md:text-base font-semibold hover:bg-white/90 hover:scale-105 shadow-lg hover:shadow-xl transition-all duration-200 font-geist">
+          {{ section.settings.primary_button_text | default: 'Shop New Arrivals' }}
+        </a>
+        <a href="{{ section.settings.secondary_button_link | default: '/new' }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 hover:bg-white/20 hover:scale-105 ring-1 ring-white/40 transition-all duration-200 text-xs sm:text-sm md:text-base font-semibold font-geist bg-white/10 rounded-lg px-6 sm:px-8 py-2.5 sm:py-3.5 backdrop-blur-sm" style="color: #F9F8F4;">
+          {{ section.settings.secondary_button_text | default: 'Explore the Lookbook' }}
+        </a>
+      </div>
+
+      <div class="mt-12 sm:mt-14 md:mt-16 mb-12 sm:mb-14 md:mb-16 flex items-center justify-center gap-2 text-xs sm:text-sm font-geist" style="color: #F9F8F4;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" sm="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 sm:h-4"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span class="uppercase tracking-wider font-geist">Private by design</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative z-10 mt-0 pb-12 sm:pb-16 md:pb-24 lg:pb-32">
+    <div class="mx-auto w-full max-w-full px-2 sm:px-3 md:px-4 lg:px-6 xl:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 md:gap-4">
+        <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-gray-600/40 ring-1 ring-gray-500/20 p-3 sm:p-4 md:p-5 hover:bg-white/15 hover:border-gray-500/50 transition-all duration-300">
+          <div class="flex gap-2 sm:gap-3 items-start">
+            <span class="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-white/20 ring-1 ring-white/30 flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 sm:h-5 w-4 sm:w-5 text-white"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>
+            </span>
+            <div>
+              <p class="text-xs sm:text-sm font-semibold tracking-tight font-geist text-white">Curated elegance</p>
+              <p class="text-xs text-white/70 font-geist mt-0.5 sm:mt-1">Pieces selected to elevate your wardrobe with timeless sophistication.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-gray-600/40 ring-1 ring-gray-500/20 p-3 sm:p-4 md:p-5 hover:bg-white/15 hover:border-gray-500/50 transition-all duration-300">
+          <div class="flex gap-2 sm:gap-3 items-start">
+            <span class="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-white/20 ring-1 ring-white/30 flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 sm:h-5 w-4 sm:w-5 text-white"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>
+            </span>
+            <div>
+              <p class="text-xs sm:text-sm font-semibold tracking-tight font-geist text-white">Signature refinement</p>
+              <p class="text-xs text-white/70 font-geist mt-0.5 sm:mt-1">Styles that blend modern luxury with impeccable craftsmanship.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-gray-600/40 ring-1 ring-gray-500/20 p-3 sm:p-4 md:p-5 hover:bg-white/15 hover:border-gray-500/50 transition-all duration-300">
+          <div class="flex gap-2 sm:gap-3 items-start">
+            <span class="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-white/20 ring-1 ring-white/30 flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 sm:h-5 w-4 sm:w-5 text-white"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>
+            </span>
+            <div>
+              <p class="text-xs sm:text-sm font-semibold tracking-tight font-geist text-white">Effortless indulgence</p>
+              <p class="text-xs text-white/70 font-geist mt-0.5 sm:mt-1">Premium looks that feel as exceptional as they appear.</p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-xl bg-white/10 backdrop-blur-sm border border-gray-600/40 ring-1 ring-gray-500/20 p-3 sm:p-4 md:p-5 hover:bg-white/15 hover:border-gray-500/50 transition-all duration-300">
+          <div class="flex gap-2 sm:gap-3 items-start">
+            <span class="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-white/20 ring-1 ring-white/30 flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 sm:h-5 w-4 sm:w-5 text-white"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+            </span>
+            <div>
+              <p class="text-xs sm:text-sm font-semibold tracking-tight font-geist text-white">Discreet exclusivity</p>
+              <p class="text-xs text-white/70 font-geist mt-0.5 sm:mt-1">Your preferences are honored with absolute privacy and care.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</header>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand name",
+      "default": "Fashionora"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "hero_badge",
+      "label": "Hero badge text",
+      "default": "Adaptive style curation"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero title",
+      "default": "Effortless Now, Designed for Forever."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_description",
+      "label": "Hero description",
+      "default": "Discover timeless silhouettes, modern textures, and considered details. Pieces created to move with you, season after season."
+    },
+    {
+      "type": "text",
+      "id": "primary_button_text",
+      "label": "Primary button text",
+      "default": "Shop New Arrivals"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_text",
+      "label": "Secondary button text",
+      "default": "Explore the Lookbook"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Secondary button link"
+    }
+  ]
+}
+{% endschema %}
+
+<script>
+function toggleMobileMenu() {
+  var mobileNav = document.querySelector('.mobileNav');
+  var hamburgerIcon = document.getElementById('hamburgerIcon');
+  var closeIcon = document.getElementById('closeIcon');
+  
+  if (mobileNav && hamburgerIcon && closeIcon) {
+    if (mobileNav.classList.contains('hidden')) {
+      mobileNav.classList.remove('hidden');
+      hamburgerIcon.classList.add('hidden');
+      closeIcon.classList.remove('hidden');
+      document.body.classList.add('menu-open');
+    } else {
+      mobileNav.classList.add('hidden');
+      hamburgerIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+      document.body.classList.remove('menu-open');
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const dropdownContainers = document.querySelectorAll('.dropdown-container');
+  
+  dropdownContainers.forEach(container => {
+    const trigger = container.querySelector('.dropdown-trigger');
+    const menu = container.querySelector('.dropdown-menu');
+    
+    if (trigger && menu) {
+      trigger.addEventListener('click', function(e) {
+        e.preventDefault();
+        const isVisible = !menu.classList.contains('opacity-0');
+        
+        dropdownContainers.forEach(c => {
+          const m = c.querySelector('.dropdown-menu');
+          if (m) {
+            m.classList.add('opacity-0', 'invisible');
+          }
+        });
+        
+        if (!isVisible) {
+          menu.classList.remove('opacity-0', 'invisible');
+        }
+      });
+    }
+  });
+  
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.dropdown-container')) {
+      dropdownContainers.forEach(container => {
+        const menu = container.querySelector('.dropdown-menu');
+        if (menu) {
+          menu.classList.add('opacity-0', 'invisible');
+        }
+      });
+    }
+  });
+  
+  // Mobile dropdown functionality
+  const mobileDropdowns = document.querySelectorAll('.mobile-dropdown');
+  
+  mobileDropdowns.forEach(dropdown => {
+    const trigger = dropdown.querySelector('.mobile-dropdown-trigger');
+    const menu = dropdown.querySelector('.mobile-dropdown-menu');
+    const icon = dropdown.querySelector('.mobile-dropdown-icon');
+    
+    if (trigger && menu) {
+      trigger.addEventListener('click', function(e) {
+        e.preventDefault();
+        const isVisible = !menu.classList.contains('hidden');
+        
+        // Close other dropdowns
+        mobileDropdowns.forEach(d => {
+          const m = d.querySelector('.mobile-dropdown-menu');
+          const i = d.querySelector('.mobile-dropdown-icon');
+          if (m && m !== menu) {
+            m.classList.add('hidden');
+            if (i) i.classList.remove('rotate-180');
+          }
+        });
+        
+        // Toggle current dropdown
+        if (isVisible) {
+          menu.classList.add('hidden');
+          if (icon) icon.classList.remove('rotate-180');
+        } else {
+          menu.classList.remove('hidden');
+          if (icon) icon.classList.add('rotate-180');
+        }
+      });
+    }
+  });
+});
+</script>
+
+<style>
+
+
+.dropdown-menu {
+  opacity: 0;
+  visibility: hidden;
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dropdown-menu.opacity-0 {
+  opacity: 0;
+}
+
+.dropdown-menu:not(.opacity-0) {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dropdown-item {
+  transition: background-color 200ms;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.rotate-180 {
+  transform: rotate(180deg);
+  transition: transform 0.2s ease;
+}
+
+.mobile-dropdown-menu {
+  transition: all 0.3s ease;
+  max-height: 500px;
+}
+
+.mobile-dropdown-menu.hidden {
+  display: none;
+  max-height: 0;
+  opacity: 0;
+}
+
+.mobile-dropdown-menu:not(.hidden) {
+  display: block;
+  opacity: 1;
+  animation: slideDown 0.3s ease forwards;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>

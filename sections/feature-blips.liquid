@@ -1,0 +1,118 @@
+<section class="relative z-10 section-spacing-lg">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+      {% for block in section.blocks %}
+        <div class="rounded-2xl bg-[#EEEDE8] ring-1 ring-black/10 p-6 md:p-8">
+          <div class="flex gap-4 items-start">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-black/10 ring-1 ring-black/15">
+              {% case block.settings.icon %}
+                {% when 'palette' %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-black/90"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>
+                {% when 'trending-up' %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-black/90"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>
+                {% when 'wallet' %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-black/90"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>
+                {% when 'shield-check' %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-black/90"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+              {% endcase %}
+            </span>
+            <div class="space-y-2">
+              <p class="text-sm font-semibold tracking-tight font-geist text-black">{{ block.settings.title }}</p>
+              <p class="text-xs text-black/70 font-geist leading-relaxed">{{ block.settings.description }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Feature Blips",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "palette",
+              "label": "Palette"
+            },
+            {
+              "value": "trending-up",
+              "label": "Trending Up"
+            },
+            {
+              "value": "wallet",
+              "label": "Wallet"
+            },
+            {
+              "value": "shield-check",
+              "label": "Shield Check"
+            }
+          ],
+          "default": "palette"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "AI fit & style"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Edits tailored to your taste and silhouette."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feature Blips",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "palette",
+            "title": "AI fit & style",
+            "description": "Edits tailored to your taste and silhouette."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "trending-up",
+            "title": "Live trend pulse",
+            "description": "Drop-aware picks that stay ahead of the curve."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "wallet",
+            "title": "Budget smart",
+            "description": "High-low mixing to maximize value."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "shield-check",
+            "title": "Privacy first",
+            "description": "Your style data stays with you."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

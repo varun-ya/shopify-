@@ -1,0 +1,295 @@
+{% section 'navbar' %}
+
+<div class="min-h-screen bg-white pt-24 sm:pt-28 lg:pt-32 pb-0">
+  <div class="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
+    <div class="py-6 sm:py-14 lg:py-20 border-b border-neutral-200">
+      <h1 class="text-[1.75rem] sm:text-[3rem] lg:text-[3.5rem] font-bold text-black tracking-[-0.02em] font-geist">
+        Shopping Cart
+      </h1>
+    </div>
+
+    {% if cart.item_count > 0 %}
+      <form action="{{ routes.cart_url }}" method="post" novalidate class="cart py-6 sm:py-16 lg:py-20">
+        <div class="space-y-4 sm:space-y-8">
+          <!-- Cart Items -->
+          {% for item in cart.items %}
+            <div class="p-4 sm:p-8 lg:p-10 bg-neutral-50 rounded-lg sm:rounded-xl border border-neutral-200">
+              <div class="flex flex-col sm:flex-row gap-4 sm:gap-8">
+                <!-- Product Image -->
+                <div class="flex-shrink-0 group">
+                  <a href="{{ item.product.url }}" class="block overflow-hidden">
+                    {% if item.image %}
+                      <img
+                        src="{{ item.image | image_url: width: 240 }}"
+                        alt="{{ item.image.alt | escape }}"
+                        class="w-20 h-24 sm:w-32 sm:h-40 lg:w-36 lg:h-44 object-cover transform transition-transform duration-700 group-hover:scale-105 rounded-lg"
+                      >
+                    {% else %}
+                      <div class="w-20 h-24 sm:w-32 sm:h-40 lg:w-36 lg:h-44 bg-neutral-100 flex items-center justify-center rounded-lg">
+                        <span class="text-neutral-400 text-xs sm:text-sm font-geist">No image</span>
+                      </div>
+                    {% endif %}
+                  </a>
+                </div>
+
+                <!-- Product Details -->
+                <div class="flex-1 space-y-3 sm:space-y-5">
+                  <div class="space-y-1 sm:space-y-2">
+                    {% if item.product.vendor != blank %}
+                      <p class="text-xs sm:text-sm uppercase tracking-wider text-neutral-500 font-geist">{{ item.product.vendor }}</p>
+                    {% endif %}
+                    
+                    <h3 class="text-sm sm:text-lg font-medium text-black font-geist leading-tight">
+                      <a href="{{ item.product.url }}" class="hover:text-neutral-600 transition-colors duration-200">
+                        {{ item.product.title }}
+                      </a>
+                    </h3>
+                    
+                    {% unless item.product.has_only_default_variant %}
+                      <div class="flex flex-wrap gap-3 mt-2">
+                        {% for option in item.options_with_values %}
+                          <div class="text-sm text-neutral-600 font-geist">
+                            <span class="font-medium">{{ option.name }}:</span>
+                            <span class="ml-1">{{ option.value }}</span>
+                          </div>
+                        {% endfor %}
+                      </div>
+                    {% endunless %}
+                    
+                    {% if item.sku != blank %}
+                      <p class="text-sm text-neutral-400 font-geist mt-1">SKU: {{ item.sku }}</p>
+                    {% endif %}
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-6">
+                    <!-- Quantity Controls -->
+                    <div class="flex items-center gap-3 sm:gap-6">
+                      <div class="flex items-center">
+                        <label for="updates_{{ item.key }}" class="sr-only">
+                          {{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}
+                        </label>
+                        
+                        <div class="flex items-center h-8 sm:h-11 border border-neutral-200 bg-white rounded">
+                          <button
+                            type="button"
+                            class="w-8 sm:w-11 h-full flex items-center justify-center text-neutral-400 hover:text-black transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                            onclick="changeCartQuantity('{{ item.key }}', {{ item.quantity | minus: 1 }})"
+                            {% if item.quantity <= 1 %}disabled{% endif %}
+                          >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                              <path d="M5 12h14"></path>
+                            </svg>
+                          </button>
+                          
+                          <input
+                            type="number"
+                            name="updates[]"
+                            id="updates_{{ item.key }}"
+                            class="w-8 sm:w-12 h-full text-center border-x border-neutral-200 focus:ring-0 text-xs sm:text-sm font-medium bg-transparent font-geist [-moz-appearance:_textfield] [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none"
+                            value="{{ item.quantity }}"
+                            min="0"
+                            aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                            data-quantity-variant-id="{{ item.variant.id }}"
+                          >
+                          
+                          <button
+                            type="button"
+                            class="w-8 sm:w-11 h-full flex items-center justify-center text-neutral-400 hover:text-black transition-colors duration-200"
+                            onclick="changeCartQuantity('{{ item.key }}', {{ item.quantity | plus: 1 }})"
+                          >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
+                              <path d="M5 12h14"></path>
+                              <path d="m12 5v14"></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        class="text-neutral-500 hover:text-black text-xs sm:text-sm font-medium font-geist transition-colors duration-200 underline-offset-4 hover:underline"
+                        onclick="changeCartQuantity('{{ item.key }}', 0)"
+                      >
+                        Remove
+                      </button>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="text-right space-y-1">
+                      <div class="text-sm sm:text-lg font-medium text-black font-geist">
+                        {{ item.final_line_price | money }}
+                      </div>
+                      {% if item.original_line_price != item.final_line_price %}
+                        <div class="text-xs sm:text-sm text-neutral-400 line-through font-geist">
+                          {{ item.original_line_price | money }}
+                        </div>
+                      {% endif %}
+                      {% if item.quantity > 1 %}
+                        <div class="text-xs sm:text-sm text-neutral-500 font-geist">
+                          {{ item.final_price | money }} per item
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+
+          <!-- Cart Summary -->
+          <div class="p-4 sm:p-8 lg:p-10 bg-neutral-50 rounded-lg sm:rounded-xl border border-neutral-200">
+            <div class="space-y-4 sm:space-y-8">
+              <!-- Subtotal -->
+              <div class="flex justify-between items-baseline border-b border-neutral-200 pb-4 sm:pb-6">
+                <span class="text-sm sm:text-lg text-neutral-600 font-geist">Subtotal</span>
+                <span class="text-lg sm:text-2xl font-medium text-black font-geist">{{ cart.total_price | money }}</span>
+              </div>
+
+              <!-- Cart Note -->
+              <div class="space-y-3">
+                <label for="CartNote" class="block text-sm font-medium text-neutral-900 font-geist">
+                  Special Instructions
+                </label>
+                <textarea
+                  name="note"
+                  id="CartNote"
+                  class="w-full px-4 py-3 border border-neutral-200 focus:border-neutral-900 focus:ring-0 bg-white font-geist text-sm"
+                  rows="3"
+                  placeholder="Add a note to your order"
+                >{{ cart.note }}</textarea>
+              </div>
+
+              <!-- Shipping Notice -->
+              <div class="flex items-center gap-3 py-4 px-5 bg-neutral-100">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-neutral-400">
+                  <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+                </svg>
+                <p class="text-sm text-neutral-600 font-geist">
+                  Taxes and shipping will be calculated at checkout
+                </p>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">                
+                <button
+                  type="submit"
+                  name="update"
+                  class="bg-white text-black h-12 px-6 font-medium hover:bg-neutral-100 transition-colors duration-200 font-geist uppercase tracking-wide text-xs border border-neutral-200 order-2 sm:order-1"
+                >
+                  Update Cart
+                </button>
+                
+                <button
+                  type="submit"
+                  name="checkout"
+                  class="bg-black text-white h-12 px-6 font-medium hover:opacity-90 transition-opacity duration-200 font-geist uppercase tracking-wide text-xs order-1 sm:order-2"
+                >
+                  Checkout
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    {% else %}
+      <!-- Empty Cart -->
+      <div class="py-20 sm:py-28 lg:py-32">
+        <div class="max-w-md mx-auto text-center">
+          <div class="w-28 h-28 bg-neutral-100 rounded-full flex items-center justify-center mx-auto mb-8">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="h-12 w-12 text-neutral-300">
+              <circle cx="8" cy="21" r="1"></circle>
+              <circle cx="19" cy="21" r="1"></circle>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+            </svg>
+          </div>
+          <h2 class="text-3xl font-medium text-black mb-4 font-geist">
+            Your Shopping Cart is Empty
+          </h2>
+          <p class="text-neutral-600 mb-10 font-geist text-lg">
+            Looks like you haven't added any items to your cart yet.
+          </p>
+          <a 
+            href="{{ routes.all_products_collection_url }}" 
+            class="inline-flex items-center h-14 px-8 bg-black text-white font-medium hover:opacity-90 transition-opacity duration-200 font-geist uppercase tracking-wide text-sm"
+          >
+            <span>Browse Products</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="ml-3">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  function changeCartQuantity(key, quantity) {
+    // Create a form to update cart quantity
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = '{{ routes.cart_change_url }}';
+    
+    const keyInput = document.createElement('input');
+    keyInput.type = 'hidden';
+    keyInput.name = 'id';
+    keyInput.value = key;
+    
+    const quantityInput = document.createElement('input');
+    quantityInput.type = 'hidden';
+    quantityInput.name = 'quantity';
+    quantityInput.value = quantity;
+    
+    form.appendChild(keyInput);
+    form.appendChild(quantityInput);
+    document.body.appendChild(form);
+    form.submit();
+  }
+
+  // Auto-update cart when quantity changes
+  document.addEventListener('DOMContentLoaded', function() {
+    const quantityInputs = document.querySelectorAll('input[name="updates[]"]');
+    
+    quantityInputs.forEach(input => {
+      let timeout;
+      input.addEventListener('input', function() {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+          const cartForm = document.querySelector('.cart');
+          if (cartForm && this.value !== this.defaultValue) {
+            cartForm.submit();
+          }
+        }, 1000);
+      });
+    });
+  });
+</script>
+
+<script>
+// Cart quantity change functionality
+function changeCartQuantity(itemKey, newQuantity) {
+  // Prepare the update data
+  const updates = {};
+  updates[itemKey] = newQuantity;
+  
+  // Send update request to Shopify
+  fetch('/cart/update.js', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ updates: updates })
+  })
+  .then(response => response.json())
+  .then(cart => {
+    // Reload the page to show updated cart
+    window.location.reload();
+  })
+  .catch(error => {
+    console.error('Error updating cart:', error);
+    // Reload page anyway to show current state
+    window.location.reload();
+  });
+}
+</script>
